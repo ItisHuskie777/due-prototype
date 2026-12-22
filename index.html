@@ -26,7 +26,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,h1:focus-visible{o
 .main{flex:1;min-width:0;position:relative;overflow:hidden}
 .view{position:absolute;inset:0;overflow-y:auto;display:none;background:#fff}
 .view.on{display:block}
-#vList{padding:0 32px}
+#vList{padding:0 32px;bottom:60px}
+.dock{position:absolute;left:0;right:0;bottom:0;height:60px;background:#fff;border-top:1px solid var(--line);z-index:3}
 .col{flex:1 1 560px;min-width:0;max-width:640px}
 @media (min-width:720px){.main.paneled #vList{padding-right:452px}.main.paneled .snack{width:min(704px,calc(100% - 420px))}}
 .ptitle{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:20px 0 8px}
@@ -34,24 +35,50 @@ button:focus-visible,select:focus-visible,input:focus-visible,h1:focus-visible{o
 .ptitle span{font-size:15px;color:var(--mut)}
 .top{position:sticky;top:0;background:#fff;z-index:2;padding:2px 0 4px}
 .cover{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 10px 8px 14px;background:var(--ochl);border:1.5px solid var(--och);border-radius:10px}
-.cover .ic{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid var(--och);background:linear-gradient(90deg,var(--och) 60%,transparent 60%)}
+.cover .ic{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid var(--och)}
+.cover .ic{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff}
+.cover.ok{background:var(--soft);border-color:var(--ctl)}.cover.ok .ic{background:var(--ink);border-color:var(--ink)}.cover.ok small{color:var(--mut)}
 .cover b{display:block;font-size:16px;color:var(--ink)}
 .cover small{font-size:14px;color:var(--och);font-weight:600;display:block}
 .cover .chev{margin-left:auto;font-size:14px;font-weight:700;color:var(--acc);text-decoration:underline;padding:0 6px;white-space:nowrap}
 .grp{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700;padding:16px 2px 4px;display:flex;justify-content:space-between}
-.row{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.row{position:relative;display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
 .tick{flex:0 0 44px;min-height:44px;display:flex;align-items:flex-start;justify-content:center;padding-top:13px}
 .tick i{width:24px;height:24px;border:2px solid var(--acc);border-radius:5px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#fff}
 .tick[aria-checked=true] i{background:var(--acc)}
-.body{flex:1;min-width:0;padding:10px 4px 10px 6px;display:grid;grid-template-columns:1fr auto;column-gap:16px}
+.body{flex:1;min-width:0;padding:10px 4px 6px 6px;display:grid;grid-template-columns:1fr auto;column-gap:16px}
 .ttl{grid-column:1;font-weight:700;font-size:17px;color:var(--acc)}
 .body:hover .ttl{text-decoration:underline}
 .crs{grid-column:1;font-size:14px;color:var(--mut)}
 .when{grid-column:2;grid-row:1/span 2;text-align:right;font-size:16px;font-weight:600}
 .when em{font-style:normal;font-weight:700;color:var(--ink);display:block;font-size:14px}
-.meta{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px}
+.meta{grid-column:1/-1;display:flex;align-items:center;min-height:44px;margin-top:2px;padding-right:212px}
 .chip{font-size:14px;font-weight:600;color:var(--ink);border:1.5px solid var(--ctl);border-radius:999px;padding:1px 10px;white-space:nowrap}
-.src{font-size:14px;color:var(--mut);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.src{color:var(--mut)}
+.chip.no{border:1.5px dashed var(--och);color:var(--och)}
+.said{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--ink);margin-top:4px}
+/* answer marks: one part per question, filled = Due can answer, hollow = click to answer */
+.marks{position:absolute;right:4px;bottom:6px;display:flex}
+.mk{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.mk.all{width:68px}
+span.mk{pointer-events:none}
+.mk i{width:16px;height:16px;background:var(--ink);border-radius:2px}
+button.mk i{background:#fff;border:2.5px solid var(--acc)}
+button.mk:hover i{background:var(--accl)}
+.lg{display:flex;align-items:center;gap:10px;padding:4px 4px 0 2px;font-size:13px;color:var(--mut)}
+.lgk{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.lgk i{display:inline-block;flex:0 0 12px;width:12px;height:12px;border-radius:2px;background:var(--ink)}.lgk i.kh{background:#fff;border:2px solid var(--acc);margin-left:8px}
+.addb{min-height:44px;padding:0 10px;margin-left:auto;color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap}
+.addb:hover{text-decoration:underline}
+.lgc{display:flex;font-weight:400;font-size:12.5px;color:var(--ink)}
+.lgc span{width:44px;text-align:center;white-space:nowrap}.lgc .all{width:68px}
+.none{margin:6px 2px 8px;color:var(--mut);font-size:15px}
+/* ghost line: a week is not shown as safe while courses are unchecked */
+.gh{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:8px 0 2px;padding:6px 10px 6px 12px;border:1.5px dashed var(--och);border-radius:10px;font-size:14.5px;font-weight:600;color:var(--och)}
+.gh .chev{color:var(--acc);text-decoration:underline;font-weight:700;white-space:nowrap}
+.wk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 0 44px;padding:8px 10px 10px 12px;border:1.5px solid var(--ctl);border-top:0;border-radius:0 0 10px 10px;font-size:15px}
+.wk small{display:block;font-size:13.5px;color:var(--mut)}
+.wkb{display:flex;gap:8px}.wkb .btn{margin-top:0;width:auto;padding:0 14px}
 .sq{width:10px;height:10px;background:var(--ink);display:inline-block}
 .tri{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--ink);display:inline-block}
 .flag{display:inline-block;flex:0 0 11px;width:11px;height:13px;border-left:2px solid var(--ink);position:relative}
@@ -60,46 +87,74 @@ button:focus-visible,select:focus-visible,input:focus-visible,h1:focus-visible{o
 .row.done .ttl{text-decoration:line-through;color:var(--mut)}
 .fold{width:100%;margin:10px 0 0;min-height:44px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700;padding:0 2px}
 .fold span+span{color:var(--acc);text-decoration:underline}
-.pad{height:90px}
+.pad{height:16px}
 .empty{margin:30px 2px;color:var(--mut);font-size:15px}
 /* right-hand panel */
 .scrim{position:absolute;inset:0;background:rgba(22,33,63,.2);display:none;z-index:5}
 .scrim.on{display:block}
-.sheet{position:absolute;top:0;right:0;bottom:0;width:420px;max-width:100%;background:#fff;border-left:1.5px solid var(--ctl);box-shadow:-10px 0 28px rgba(22,33,63,.2);padding:22px 24px 24px;z-index:7;display:none;overflow-y:auto}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:420px;max-width:100%;background:#fff;border-left:1.5px solid var(--ctl);box-shadow:-10px 0 28px rgba(22,33,63,.2);padding:14px 24px 14px;z-index:7;display:none;overflow-y:auto}
 .sheet.on{display:block;animation:in .18s ease-out}
 @keyframes in{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.sheet.on{animation:none}}
 .grab{display:none;width:40px;height:4px;background:var(--line);border-radius:2px;margin:0 auto 10px}
 .x{position:absolute;right:10px;top:10px;width:44px;height:44px;text-align:center;font-size:26px;font-weight:700;color:var(--acc)}
 .sheet h2{font-size:22px;line-height:1.25;margin:0 44px 2px 0;outline:none}
-.sheet .sub{font-size:14px;color:var(--mut);margin:0 0 12px}
-.count{font-size:24px;font-weight:600;margin:6px 0 2px;color:var(--ink)}
-.clocks{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
-.clock{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px}
+.sheet .sub{font-size:14px;color:var(--mut);margin:0 0 6px}
+.count{font-size:24px;font-weight:600;margin:2px 0 0;color:var(--ink)}
+.clocks{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}
+.tlb{flex-basis:100%;width:100%;height:auto;display:block;margin-top:3px}
+.tlb .day{fill:#fff;stroke:var(--ctl);stroke-width:1.2}.tlb .night{fill:#C3C9D2}
+.tlb .tk{stroke:var(--ctl);stroke-width:1.2}.tlb text{font-size:12.5px;fill:var(--mut);text-anchor:middle;font-family:inherit}
+.tlb .pn{stroke:var(--ink);stroke-width:1.6}.tlb .pnc{fill:#fff;stroke:var(--ink);stroke-width:2}
+.tlb .pd{stroke:var(--ink);stroke-width:2.4}.tlb .pdd{fill:var(--ink);stroke:#fff;stroke-width:1}
+.tlk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin:0}
+.tlk span{display:inline-block;margin-left:8px}.tlk span:first-child{margin-left:2px}
+.kc{width:11px;height:11px;border:2px solid var(--ink);border-radius:50%}.kd{width:10px;height:10px;background:var(--ink);transform:rotate(45deg)}.kn{width:16px;height:11px;background:#C3C9D2;border-radius:2px}
+.raw{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;border-left:3px solid var(--ctl);background:var(--soft);padding:7px 10px;border-radius:0 8px 8px 0}
+.raw>span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14px}
+.raw em{font-style:normal;font-size:13px;font-weight:700;color:var(--och);display:flex;align-items:center;gap:5px;white-space:nowrap}.raw em.ok{color:var(--mut);font-weight:600}
+.q{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.5px dashed var(--och);border-radius:50%;font-size:11px;font-weight:700;color:var(--och)}
+.dst{border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:15px;font-weight:600;margin:0 0 10px}
+.path{font-size:14px;color:var(--ink);margin-top:2px}
+.where b.no{display:flex;align-items:center;gap:6px;color:var(--och)}
+.checks li.own{justify-content:space-between;align-items:center}.checks li.own:before{align-self:center}.checks li.own>span{flex:1}.checks small{color:var(--mut)}
+.addc{margin-top:4px}.addc label{display:block;font-size:13.5px;font-weight:600;color:var(--mut)}
+.addr2{display:flex;gap:8px;align-items:center}.addr2 input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--ctl);border-radius:8px;padding:6px 10px;font:inherit;color:var(--ink)}
+.addr2 .btn{width:auto;margin-top:0;padding:0 16px}
+.clock{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;border:1.5px solid var(--line);border-radius:10px;padding:4px 12px}
 .clock.me{border:2px solid var(--ink)}
 .clock b{font-size:24px;line-height:1.2}
 .clock span{font-size:15px;font-weight:600}
 .clock i{font-style:normal;font-size:14px;color:var(--mut);flex-basis:100%}
-.lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:14px 0 4px}
+.lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:8px 0 3px}
 .where{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .where b{font-size:18px}.where span{font-size:14px;color:var(--mut)}
 .checks{list-style:none;margin:0;padding:0}
-.checks li{display:flex;gap:8px;align-items:baseline;font-size:16px;padding:3px 0}
+.checks li{display:flex;gap:8px;align-items:baseline;font-size:16px;padding:2px 0}
 .checks li:before{content:"\2022";flex:0 0 10px;color:var(--ink);font-weight:700}
-.btn{display:block;width:100%;min-height:50px;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;text-align:center;margin-top:16px}
+.btn{display:block;width:100%;min-height:50px;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;text-align:center;margin-top:12px}
 .btn.ghost{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
 .btn.small{min-height:44px;font-size:15px;margin-top:10px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 6px;font-size:14px;color:var(--mut);margin-top:10px;min-height:44px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 6px;font-size:14px;color:var(--mut);margin-top:4px;min-height:44px}
 .foot>span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .flagbox{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:15px;font-weight:600;margin-top:12px}
 .link{color:var(--acc);text-decoration:underline;font-size:14px;font-weight:600;min-height:44px;min-width:44px;white-space:nowrap}
 .cv{list-style:none;margin:8px 0;padding:0}
-.cv li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.cv li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.cvh{display:flex;align-items:flex-start;gap:10px}
+.cvq{font-size:14px;font-weight:700;margin:6px 0 4px}
+.cva{display:flex;flex-wrap:wrap;gap:6px}
+.cva button{min-height:44px;padding:0 6px;border:1.5px solid var(--acc);border-radius:8px;color:var(--acc);font-weight:600;font-size:13px;background:#fff;white-space:nowrap}
+.cva button[aria-checked=true]{background:var(--acc);color:#fff}
+.cva button[aria-checked=true]:before{content:"\2713\00a0"}
+.cvn{font-size:14px;font-weight:600;color:var(--och);margin:6px 0 0}
+.cvi{font-size:14px;margin:0 0 4px}
+.opts{display:flex;flex-direction:column;gap:0}
 .cv .m{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:1px}
 .cv .t{flex:1;min-width:0}
 .cv .y .m{background:var(--ink);color:#fff}.cv .n .m{border:2px dashed var(--och);color:var(--och)}
-.cv small{display:block;font-size:14px;color:var(--mut)}.cv .n small,.cv .p small{color:var(--och);font-weight:600}
-.cvb{display:block;min-height:44px;margin-top:6px;padding:0 14px;border:1.5px solid var(--acc);border-radius:10px;color:var(--acc);font-weight:700;font-size:15px}
+.cv small{display:block;font-size:14px;color:var(--mut)}.cv small.no{color:var(--och);font-weight:600}
+.cvb{display:block;min-height:44px;margin:8px 0 0;padding:0 14px;border:1.5px solid var(--acc);border-radius:10px;color:var(--acc);font-weight:700;font-size:15px}
 .say{background:var(--ochl);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:10px}
 /* mock pages on other sites */
 .ext{z-index:8}
@@ -114,6 +169,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,h1:focus-visible{o
 .extbody p{font-size:17px;margin:10px 0}
 .box{border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:14px;font-size:15px;color:var(--mut)}
 .box.gap{margin-top:74px}
+/* mock hand-in site: its own controls are grey, what Due adds is outlined and labelled */
+.proto{display:flex;align-items:center;gap:10px;padding:4px 16px;background:var(--soft);border-bottom:1px dashed var(--ctl)}
+.ptag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#gSw{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:var(--acc)}
+#gSw i{flex:0 0 34px;height:20px;border-radius:999px;border:2px solid var(--acc);position:relative;background:#fff}
+#gSw i:after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+#gSw[aria-checked=true] i{background:var(--acc)}#gSw[aria-checked=true] i:after{left:16px;background:#fff}
+#gSw em{font-style:normal;font-weight:700;color:var(--ink)}
+.gup{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.gup .box{flex:1 1 220px;margin-top:10px}
+.upr{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}
+.sbtn{white-space:nowrap;min-height:44px;padding:0 18px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-align:center}
+.sbtn.light{background:#fff;color:var(--ink);border:1.5px solid var(--ctl)}
+.sdone{font-size:15px;font-weight:600;color:var(--ink);margin:8px 0 0}.sdone:empty{display:none}
+.gd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:16px;color:var(--ink)}
+.gd b{font-size:18px}.gd.col{flex:1 1 220px;flex-direction:column;gap:2px;margin-top:10px}.gd.col b{font-size:15px}
+.gdb{flex-basis:100%;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 mark{background:#B4D5FE;padding:2px 2px;border-radius:2px;color:var(--ink)}
 .hint{font-size:14px;color:var(--mut)}
 .pickw{position:relative;display:inline-block}
@@ -135,16 +206,17 @@ mark{background:#B4D5FE;padding:2px 2px;border-radius:2px;color:var(--ink)}
 .pair{display:flex;gap:8px}
 .sim{font-size:14px;color:var(--mut);font-weight:600;margin:2px 0 0}
 /* message bar */
-.snack{position:absolute;left:0;width:min(704px,100%);bottom:0;padding:4px 32px 16px;background:#fff;display:none;z-index:4}
+.snack{position:absolute;left:0;width:min(704px,100%);bottom:0;padding:4px 32px 4px;background:#fff;display:none;z-index:4}
 .snack.on{display:block}
 .bar{max-width:640px;background:var(--ink);color:#fff;border-radius:10px;padding:4px 6px 4px 16px;display:flex;align-items:center;justify-content:space-between;font-size:15px;min-height:52px}
 .snack button{min-height:44px;min-width:72px;padding:0 14px;font-weight:700;text-align:center;color:var(--acc);background:#fff;border-radius:8px}
 .two{display:flex;gap:8px}.two .btn{margin-top:12px}
 /* header controls */
-.hctl{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-left:auto;position:relative;z-index:6}
+.hctl{display:contents}
+.ddw{display:flex;align-items:center;gap:8px;margin-left:auto}
 .dd{font-size:13px;color:var(--mut)}
-#daySel{min-height:44px;border:1.5px solid var(--ctl);border-radius:8px;padding:0 8px;font:inherit;font-size:14px;color:var(--ink);background:#fff}
-.tzw{position:relative}
+#daySel{width:200px;min-height:44px;border:1.5px solid var(--ctl);border-radius:8px;padding:0 8px;font:inherit;font-size:14px;color:var(--ink);background:#fff}
+.tzw{position:relative;z-index:6;margin-left:auto}.ddw+.tzw{margin-left:0}
 #tzBtn{min-height:44px;padding:0 12px;border:1.5px solid var(--acc);border-radius:8px;color:var(--acc);font-size:14px;font-weight:600;background:#fff}
 #tzBtn:after{content:" \25BE"}
 #tzMenu{position:absolute;right:0;top:100%;margin-top:4px;min-width:250px;background:#fff;border:1.5px solid var(--ctl);border-radius:10px;box-shadow:0 8px 22px rgba(22,33,63,.2);padding:4px;z-index:9}
@@ -156,12 +228,12 @@ mark{background:#B4D5FE;padding:2px 2px;border-radius:2px;color:var(--ink)}
 #tzMenu button:hover{background:var(--accl)}
 /* list + right rail */
 .wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 32px}
-.rail{flex:0 0 300px;max-width:300px;padding:6px 0 76px}
+.rail{flex:0 0 300px;max-width:300px;padding:6px 0 16px}
 .rail h2{font-size:19px;margin:0}
 .rsub{font-size:14px;color:var(--mut);margin:0}
 .donutw{display:flex;justify-content:center;margin:10px 0 8px}
 .donut path,.donut circle{fill:none;stroke-width:18}
-.donut .sd{stroke:var(--acc)}.donut .st{stroke:#7B8794}.donut .sn{stroke:var(--och);stroke-dasharray:3 5}
+.donut .sd{stroke:var(--acc)}.donut .st{stroke:#7B8794}.donut .sn{stroke:var(--och);stroke-dasharray:3 5}.donut .s0{stroke:var(--line)}
 .donut text{text-anchor:middle;fill:var(--ink);font-family:inherit}
 .donut .n1{font-size:26px;font-weight:700}.donut .n2{font-size:12.5px}
 .leg{list-style:none;margin:0;padding:0;font-size:14px}
@@ -181,8 +253,7 @@ mark{background:#B4D5FE;padding:2px 2px;border-radius:2px;color:var(--ink)}
 .mfoot{display:none;font-size:13px;color:var(--mut);margin:16px 2px}
 .navfoot{margin:auto 20px 0;font-size:12.5px;line-height:1.35;color:#DDE2F0}
 /* notification centre */
-.nc{position:absolute;right:16px;bottom:16px;z-index:3}
-.main.snacking .nc{bottom:84px}
+.nc{position:absolute;right:16px;bottom:8px;z-index:4}
 .main.paneled .nc,.main.paneled .rail{display:none}
 .ncpill{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;background:#fff;border:1.5px solid var(--acc);border-radius:999px;color:var(--acc);font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(22,33,63,.18)}
 .ncpill svg,.nchead svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -197,7 +268,11 @@ mark{background:#B4D5FE;padding:2px 2px;border-radius:2px;color:var(--ink)}
 .ncitem:hover b{text-decoration:underline}
 .ncfoot{display:flex;justify-content:flex-end;padding:0 8px}
 .ncempty{font-size:14px;color:var(--mut);margin:0;padding:14px}
-@media (max-width:1099px){.rail{flex:1 1 100%;max-width:640px}}
+@media (max-width:1099px){
+ .rail{order:-1;flex:1 1 100%;max-width:640px;padding:0}.rail .rhd{display:none}.rail .rbody{display:none}.rail.open .rbody{display:block}
+ #railTog{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--acc);border-radius:10px;color:var(--acc);font-weight:700;font-size:15px;gap:10px}
+ .main.snacking .nc{display:none}
+}
 /* phone width: sidebar becomes a top bar, panels become sheets */
 @media (max-width:719px){
  .app{flex-direction:column}
@@ -207,16 +282,20 @@ mark{background:#B4D5FE;padding:2px 2px;border-radius:2px;color:var(--ink)}
  .nav button{min-height:44px;border-left:0;border-radius:8px;padding:0 12px}
  #navMsg{display:none}
  #vList{padding:0 14px}
- .ptitle{padding:12px 0 6px}.ptitle h1{font-size:32px}.hctl{margin-left:0;width:100%}#tzBtn{font-size:13px}#tzMenu{right:auto;left:0}
- .rail{order:-1;flex:1 1 100%;max-width:none;padding:0}.rail .rhd{display:none}.rail .rbody{display:none}.rail.open .rbody{display:block}
- #railTog{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--acc);border-radius:10px;color:var(--acc);font-weight:700;font-size:15px}
- .mfoot{display:block}.navfoot{display:none}.nc{right:10px;bottom:10px}.main.snacking .nc{bottom:78px}
+ .ptitle{padding:12px 0 6px}.ptitle h1{font-size:32px}.ddw{margin-left:0}.tzw{margin-left:0}#tzBtn{font-size:13px}#tzMenu{right:auto;left:0}
+ .rail{max-width:none}
+ .mfoot{display:block}.navfoot{display:none}.nc{right:10px}
+ .meta{padding-right:0;padding-bottom:46px;min-height:0}.lg{flex-wrap:wrap}.lgk{flex-basis:100%}.top{position:static}.wk{margin-left:0}
  .body{grid-template-columns:1fr}.when{grid-column:1;grid-row:auto;text-align:left;margin-top:4px}
  .sheet{top:auto;left:0;width:auto;max-height:92%;border-left:0;border-radius:18px 18px 0 0;padding:10px 18px 22px;box-shadow:0 -8px 24px rgba(22,33,63,.2)}
  .sheet.on{animation:none}.grab{display:block}.x{top:4px;right:6px}
- .snack{padding:8px 12px 12px;width:100%}
+ .snack{padding:4px 12px 4px;width:100%}
  .extbody{padding:18px 16px}
 }
+#pFull{margin:2px 0 0}
+.foot,.foot .link{font-size:13.5px}
+.rgh{gap:8px}
+@media (min-width:720px){.main.paneled .dd{display:none}}
 </style>
 </head>
 <body>
@@ -241,13 +320,14 @@ mark{background:#B4D5FE;padding:2px 2px;border-radius:2px;color:var(--ink)}
         <h1 id="listH" tabindex="-1">Due</h1>
         <span id="today"></span>
         <span class="hctl" id="hctl">
-          <label class="dd" for="daySel">Demo day</label>
-          <select id="daySel"><option value="sun">Sun 10 Jan</option><option value="tue">Tue 12 Jan</option><option value="thu">Thu 14 Jan</option><option value="fri">Fri 15 Jan</option></select>
+          <span class="ddw"><label class="dd" for="daySel">Scenario</label>
+          <select id="daySel"><option value="sun">Sun 10 Jan &middot; Edinburgh</option><option value="tue">Tue 12 Jan &middot; Edinburgh</option><option value="thu">Thu 14 Jan &middot; New York</option><option value="fri">Fri 15 Jan &middot; Edinburgh</option><option value="mar">Mon 29 Mar &middot; New York, after the UK clock change</option></select></span>
           <span class="tzw"><button id="tzBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="tzMenu"></button><div id="tzMenu" role="menu" aria-label="Show times in" hidden></div></span>
         </span>
       </header>
       <div id="listBody"></div>
     </section>
+    <div class="dock" aria-hidden="true"></div>
     <div class="nc" id="nc"></div>
     <div class="snack" id="snack" role="status"><div class="bar"><span id="snackT"></span><button id="undo">Undo</button></div></div>
     <div class="scrim" id="scrim"></div>
@@ -260,224 +340,338 @@ mark{background:#B4D5FE;padding:2px 2px;border-radius:2px;color:var(--ink)}
 (function(){
 "use strict";
 var $=function(s){return document.querySelector(s)};
-var DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var D=86400000;
+var D=86400000,H=3600000,UKZ="Europe/London",NYZ="America/New_York";
 function U(d,h,m){return Date.UTC(2027,0,d,h||0,m||0);}
-// All deadlines are UK time in January (GMT). Each demo day sets a fixed "now", so the fixture never goes stale.
-var DAYS={sun:U(10,19,0),tue:U(12,8,40),thu:U(14,22,0),fri:U(15,13,0)};
-var QS=new URLSearchParams(location.search),UKZ="Europe/London";
+// Invented fixture. Deadlines are stored as instants: UK wall time is GMT in January and BST from 28 March 2027.
+// Each scenario sets a fixed "now" and a place, so the fixture never goes stale.
+var DAYS={sun:U(10,19,0),tue:U(12,8,40),thu:U(14,22,0),fri:U(15,13,0),mar:Date.UTC(2027,2,29,13,0)};
+var SCN={sun:UKZ,tue:UKZ,thu:NYZ,fri:UKZ,mar:NYZ};
+var SPLIT=Date.UTC(2027,2,1);
+var QS=new URLSearchParams(location.search);
 function okZone(z){try{new Intl.DateTimeFormat("en-GB",{timeZone:z});return true;}catch(e){return false;}}
 // "this computer": the browser's own zone, or ?tz=<IANA zone> for tests and screenshots
-var AUTOZ=(QS.get("tz")&&okZone(QS.get("tz")))?QS.get("tz"):(Intl.DateTimeFormat().resolvedOptions().timeZone||UKZ);
-var ZONES=[["auto","Automatic (this computer)"],[UKZ,"Edinburgh"],["Asia/Shanghai","Beijing"],["America/New_York","New York"],["Asia/Kolkata","Delhi"],["Australia/Sydney","Sydney"]];
-var PLACE={"Europe/London":"UK","Asia/Shanghai":"Beijing","Asia/Kolkata":"Delhi","Asia/Calcutta":"Delhi"};
+var FORCED=(QS.get("tz")&&okZone(QS.get("tz")))?QS.get("tz"):null;
+var AUTOZ=FORCED||Intl.DateTimeFormat().resolvedOptions().timeZone||UKZ;
+var ZONES=[["scn","Scenario\u2019s place"],["auto","Automatic (this computer)"],[UKZ,"Edinburgh"],["Asia/Shanghai","Beijing"],[NYZ,"New York"],["Asia/Kolkata","Delhi"],["Australia/Sydney","Sydney"]];
+var PLACE={"Europe/London":"Edinburgh","Asia/Shanghai":"Beijing","Asia/Kolkata":"Delhi","Asia/Calcutta":"Delhi"};
+var LONG={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
+// Due knows one thing about a course: whether Learn holds any dated items for it. "ext" only wires the mock pages.
 var COURSES=[
  {id:"mlp",name:"Machine Learning Practical",learn:true},
  {id:"sd",name:"Software Design",learn:true},
  {id:"ads",name:"Algorithms and Data Structures",learn:true},
- {id:"calc",name:"Calculus and its Applications",learn:false,where:"quizzes on STACK",ext:"STACK"},
- {id:"os",name:"Operating Systems",learn:false,where:"labs on GitHub",ext:"GitHub"}
+ {id:"calc",name:"Calculus and its Applications",learn:false,ext:"STACK"},
+ {id:"os",name:"Operating Systems",learn:false,ext:"GitHub"}
 ];
 var SITES={
  Gradescope:{login:"University login",url:"gradescope.example \u00b7 mock page"},
  Learn:{login:"University login",url:"learn.example \u00b7 mock page"},
  STACK:{login:"University login",url:"stack.example \u00b7 mock page"},
- GitHub:{login:"Your GitHub account",url:"github.example \u00b7 mock page"}
+ GitHub:{login:"Your GitHub account",url:"github.example \u00b7 mock page"},
+ "Other site":{login:"",url:"other-site.example \u00b7 mock page"}
 };
 var EXT={
- STACK:{url:"stack.example \u00b7 mock page",from:"stack.example/quiz/6",tab:"Quiz 6 \u00b7 STACK",note:"You open the quiz site in your browser",h:"Quiz 6: Integration by parts",crs:"Calculus and its Applications",p1:"This quiz has 8 questions. You may attempt it as many times as you like.",a:"The quiz ",pick:"closes Fri 22 Jan at 17:00",b:". Your best attempt counts.",title:"Quiz 6: Integration by parts",at:U(22,17,0),checks:["Unlimited attempts, best one counts"]},
+ STACK:{url:"stack.example \u00b7 mock page",from:"stack.example/quiz/6",tab:"Quiz 6 \u00b7 STACK",note:"You open the quiz site in your browser",h:"Quiz 6: Integration by parts",crs:"Calculus and its Applications",p1:"This quiz has 8 questions. You may attempt it as many times as you like.",a:"The quiz ",pick:"closes Fri 22 Jan at 17:00",b:". Your best attempt counts.",title:"Quiz 6: Integration by parts",at:U(22,17,0),checks:["Unlimited attempts, best one counts"],weekly:"Quiz 7"},
  GitHub:{url:"github.example \u00b7 mock page",from:"github.example/os-course/lab-2",tab:"lab-2 \u00b7 GitHub",note:"You open the lab repository in your browser",h:"Lab 2: Scheduler",crs:"Operating Systems \u00b7 README.md",p1:"Implement a round-robin scheduler in sched.c. Start from the code in this repository.",a:"Push your work ",pick:"by Wed 20 Jan at 23:59",b:". Later pushes are not marked.",title:"Lab 2: Scheduler",at:U(20,23,59),checks:["Push to your own lab repository"]}
 };
-function fresh(){return {
- zset:"auto", now:DAYS[DAYS[QS.get("day")]?QS.get("day"):"sun"], doneOpen:false, hold:null, rg:{over:true,soon:true,rest:false}, railOpen:false, ncOpen:false, ncHide:null, ncClear:{},
+function fresh(){var d=DAYS[QS.get("day")]?QS.get("day"):"sun";return {
+ day:d, zset:FORCED?"auto":"scn", now:DAYS[d], doneOpen:false, hold:null, rg:{week:true,over:true,next:false}, railOpen:false, ncOpen:false, ncClear:{},
+ ask:{}, askAt:{}, guard:false, weekly:null, weeklyAsked:false,
  items:[
-  {id:"a",t:"Coursework 1 report",c:"mlp",at:U(15,12,0),site:"Gradescope",src:"learn",checks:["Exam number, not your name","PDF, max 8 pages","One file per student"],done:false},
-  {id:"b",t:"Design review",c:"sd",at:U(18,16,0),site:"Learn",src:"learn",checks:["Group number on page 1","PDF or Word"],done:false},
-  {id:"c",t:"Problem set 2",c:"ads",at:U(21,12,0),site:"Gradescope",src:"learn",checks:["Match each page to a question","Handwritten scans are fine"],done:false},
-  {id:"d",t:"Peer feedback",c:"mlp",at:Date.UTC(2027,1,3,12,0),site:"Learn",src:"learn",checks:["Two reviews, 150 words each"],done:false},
-  {id:"g",t:"Lab 1 write-up",c:"ads",at:U(8,17,0),site:"Gradescope",src:"learn",checks:["One PDF, your exam number on it"],done:false},
-  {id:"e",t:"Problem set 1",c:"ads",at:U(7,12,0),site:"Gradescope",src:"learn",checks:[],done:true},
-  {id:"f",t:"Project groups form",c:"sd",at:U(8,17,0),site:"Learn",src:"learn",checks:[],done:true}
+  {id:"a",t:"Coursework 1 report",c:"mlp",at:U(15,12,0),raw:"Friday 15/01/2027 12:00",site:"Gradescope",src:"learn",checks:["Exam number, not your name","PDF, max 8 pages","One file per student"],mine:[],done:false},
+  {id:"b",t:"Design review",c:"sd",at:U(18,16,0),raw:"Mon 18 Jan, 4pm",site:"Learn",src:"learn",checks:["Group number on page 1","PDF or Word"],mine:[],done:false},
+  {id:"c",t:"Problem set 2",c:"ads",at:U(21,12,0),raw:"Thu 21 Jan 2027, 12 noon (UK time)",tz:"UK",site:"Gradescope",src:"learn",checks:["Match each page to a question","Handwritten scans are fine"],mine:[],done:false},
+  {id:"d",t:"Peer feedback",c:"mlp",at:Date.UTC(2027,1,3,12,0),raw:"3 February, 12:00",site:null,src:"learn",checks:["Two reviews, 150 words each"],mine:[],done:false},
+  {id:"g",t:"Lab 1 write-up",c:"ads",at:U(8,17,0),raw:"Fri 8 Jan, 17:00",site:"Gradescope",src:"learn",checks:["One PDF, your exam number on it"],mine:[],done:false},
+  {id:"e",t:"Problem set 1",c:"ads",at:U(7,12,0),raw:"Thu 7 Jan, 12 noon",site:"Gradescope",src:"learn",checks:[],mine:[],done:true},
+  {id:"f",t:"Project groups form",c:"sd",at:U(8,17,0),raw:"Fri 8 Jan, 5pm",site:"Learn",src:"learn",checks:[],mine:[],done:true},
+  {id:"h",t:"Weekly quiz 9",c:"sd",at:Date.UTC(2027,3,2,11,0),raw:"Friday 2 April, 12:00",site:"Learn",src:"learn",checks:["One attempt, 20 minutes"],mine:[],done:false},
+  {id:"j",t:"Project report",c:"sd",at:Date.UTC(2027,3,8,15,0),raw:"Thursday 08/04/2027 16:00",site:"Gradescope",src:"learn",checks:["Group number on page 1","PDF, max 10 pages"],mine:[],done:false}
  ]};}
 var S=fresh();
 function course(id){for(var i=0;i<COURSES.length;i++)if(COURSES[i].id===id)return COURSES[i];}
 function item(id){for(var i=0;i<S.items.length;i++)if(S.items[i].id===id)return S.items[i];}
+// the scenario shows one term at a time: January work, or the weeks after the March clock change
+function vis(){var late=S.now>=SPLIT;return S.items.filter(function(i){return (i.at>=SPLIT)===late});}
 function p2(n){return (n<10?"0":"")+n}
 var FMT={};
 function parts(ms,z){z=z||UKZ;var f=FMT[z]||(FMT[z]=new Intl.DateTimeFormat("en-GB",{timeZone:z,weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}));var o={};f.formatToParts(new Date(ms)).forEach(function(p){o[p.type]=p.value});return {dow:o.weekday,day:Number(o.day),mon:o.month,hm:o.hour+":"+o.minute,key:o.year+"-"+o.month+"-"+o.day};}
+var OFM={};
+// minutes that zone z is ahead of UTC at this instant, from Intl (no hard-coded offsets)
+function off(ms,z){var f=OFM[z]||(OFM[z]=new Intl.DateTimeFormat("en-GB",{timeZone:z,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}));var o={};f.formatToParts(new Date(ms)).forEach(function(p){o[p.type]=Number(p.value)});return Math.round((Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)-Math.floor(ms/60000)*60000)/60000);}
 function dateStr(ms,z){var p=parts(ms,z);return p.dow+" "+p.day+" "+p.mon;}
-function zone(){return S.zset==="auto"?AUTOZ:S.zset;}
+function zone(){return S.zset==="scn"?SCN[S.day]:S.zset==="auto"?AUTOZ:S.zset;}
 function place(z){return PLACE[z]||z.split("/").pop().replace(/_/g," ");}
-// true when the chosen zone's clock differs from UK time at this deadline
+function zName(){return ZONES.filter(function(z){return z[0]===S.zset})[0][1];}
+function meLabel(){return S.zset==="scn"||S.zset==="auto"?"on this computer ("+place(zone())+")":"your time ("+place(zone())+")";}
+// true when the chosen zone's clock differs from UK time at this instant
 function differs(ms){var a=parts(ms,zone()),b=parts(ms,UKZ);return a.hm!==b.hm||a.key!==b.key;}
 function localBit(ms){var u=parts(ms,UKZ),l=parts(ms,zone());return l.hm+(l.key!==u.key?" "+l.dow:"")+" your time";}
 function whenLine(it){var u=parts(it.at),s=u.dow+" "+u.day+" "+u.mon+" \u00b7 "+u.hm+" UK";
  if(differs(it.at))s+='<em class="loc">'+localBit(it.at)+"</em>";return s;}
-function dur(m){var d=Math.floor(m/1440),h=Math.floor((m%1440)/60);return d>0?(d+(d===1?" day":" days")+(h?" "+h+" h":"")):(h>0?h+" h":(m+" min"));}
-function left(it){if(it.done)return "Marked done by you";var m=Math.round((it.at-S.now)/60000);if(m<=0){var a=-m,d=Math.floor(a/1440),h=Math.floor(a/60);return "Was due "+(d>0?d+(d===1?" day":" days"):(h>0?h+" h":a+" min"))+" ago";}return dur(m)+" left";}
-function weekStart(ms){var d=new Date(ms),k=(d.getUTCDay()+6)%7;return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-k);}
-function range(ws){var s=parts(ws),e=parts(ws+6*D);return (s.mon===e.mon?s.day:s.day+" "+s.mon)+" to "+e.day+" "+e.mon;}
+function dur(m){var d=Math.floor(m/1440),h=Math.floor((m%1440)/60),r=m%60;return d>0?(d+(d===1?" day":" days")+(h?" "+h+" h":"")):(h>0?h+" h"+(r?" "+r+" min":""):(m+" min"));}
+function left(it){if(it.done)return "Marked as done by you";var m=Math.round((it.at-S.now)/60000);if(m<=0){var a=-m,d=Math.floor(a/1440),h=Math.floor(a/60);return "Was due "+(d>0?d+(d===1?" day":" days"):(h>0?h+" h":a+" min"))+" ago";}return dur(m)+" left";}
+// weeks are UK calendar weeks (Monday to Sunday), whatever zone the times are shown in
+function ukDay(ms){return Math.floor((ms+off(ms,UKZ)*60000)/D)*D;}
+function weekStart(ms){var d=ukDay(ms),k=(new Date(d).getUTCDay()+6)%7;return d-k*D;}
+function inWeek(ws){return function(i){var k=ukDay(i.at);return k>=ws&&k<ws+7*D;};}
+function range(ws){var s=parts(ws+12*H),e=parts(ws+6*D+12*H);return (s.mon===e.mon?s.day:s.day+" "+s.mon)+" to "+e.day+" "+e.mon;}
 function mine(cid){return S.items.filter(function(i){return i.src==="you"&&(!cid||i.c===cid)}).length;}
 function seen(){return COURSES.filter(function(c){return c.learn}).length;}
-function srcName(it){return it.src==="learn"?"Learn":it.site;}
+function checked(cid){var a=S.ask[cid];return a==="no"||a==="yes";}
+function nChecked(){return COURSES.filter(function(c){return checked(c.id)}).length;}
+function whenOK(it){return !it.flag&&(it.src==="learn"||!!it.ok);}
+function srcName(it){return it.src==="learn"?"Learn":(it.site||"the page");}
+// Was the same UK wall time a different time here one week earlier? Worked out from Intl, for any zone.
+function clockChange(it){var z=zone(),w=it.at-7*D,du=off(it.at,UKZ)-off(w,UKZ),dz=off(it.at,z)-off(w,z),prev=w+du*60000;
+ var a=parts(it.at,z),b=parts(prev,z);if(a.hm===b.hm)return null;
+ var who=du?UKZ:z,t=w,o0=off(w,who);while(t<it.at&&off(t+H,who)===o0)t+=H;
+ return {now:a.hm,was:b.hm,text:(du?"UK clocks":"Clocks in "+place(z))+" went "+((du||dz)>0?"forward":"back")+" on "+dateStr(t+H,who)+". This is "+a.hm+" your time. Last week it was "+b.hm+"."};}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function fkey(e){if(!e||e===document.body)return null;if(e.dataset&&e.dataset.tick)return '[data-tick="'+e.dataset.tick+'"]';if(e.dataset&&e.dataset.open)return '[data-open="'+e.dataset.open+'"]';if(e.dataset&&e.dataset.ropen)return '[data-ropen="'+e.dataset.ropen+'"]';if(e.dataset&&e.dataset.nopen)return '[data-nopen="'+e.dataset.nopen+'"]';if(e.dataset&&e.dataset.rg)return '[data-rg="'+e.dataset.rg+'"]';return e.id?"#"+e.id:null;}
+function fkey(e){if(!e||e===document.body)return null;var d=e.dataset||{};if(d.tick)return '[data-tick="'+d.tick+'"]';if(d.open)return '[data-open="'+d.open+'"]';if(d.ropen)return '[data-ropen="'+d.ropen+'"]';if(d.nopen)return '[data-nopen="'+d.nopen+'"]';if(d.rg)return '[data-rg="'+d.rg+'"]';if(d.ghost)return '[data-ghost="'+d.ghost+'"]';return e.id?"#"+e.id:null;}
 function refocus(k){var e=k&&$(k);if(e&&e.offsetParent!==null){e.focus({preventScroll:true});return true;}return false;}
 function focusHead(){var h=$("#listH");if(h&&$("#vList").classList.contains("on"))h.focus({preventScroll:true});}
-var opener=null,snackT=null,onClose=null,cur=null;
+var opener=null,snackT=null,onClose=null,cur=null,pend=null,siteBack=null;
 var SCR={S1:"S1 List",S2:"S2 What Due can\u2019t see",S3:"S3 Quiz site (mock)",S4:"S4 Add form",S5:"S5 List with the added row",S6:"S6 Hand-in card",S7:"S7 Hand-in site (mock)",S8:"S8 Return prompt"};
 function setScr(k){document.body.dataset.screen=SCR[k];}
 function syncScr(){if(sheetOn())return;setScr($("#vSite").classList.contains("on")?"S7":$("#vExt").classList.contains("on")?"S3":"S1");}
 function show(v){["vList","vSite","vExt"].forEach(function(id){$("#"+id).classList.toggle("on",id===v)});syncScr();}
+// the mock sites are history entries, so the browser's Back button returns to the list
+function enter(v){show(v);try{history.pushState({due:v},"");}catch(e){}}
+function leave(f){if(history.state&&history.state.due){pend=f;history.back();}else f();}
+window.addEventListener("popstate",function(){var f=pend;pend=null;if(f){f();return;}
+ if($("#vSite").classList.contains("on")&&siteBack)siteBack();
+ else if($("#vExt").classList.contains("on")){unpick();show("vList");refocus("#addBtn")||focusHead();}});
 function sheetOn(){return $("#sheet").classList.contains("on");}
 function closeSheet(noFocus){if(!sheetOn())return;$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");$("#main").classList.remove("paneled");$("#sheet").innerHTML="";cur=null;
  var f=onClose;onClose=null;if(f)f();var k=opener;opener=null;syncScr();
  if(noFocus===true)return;
  if(!refocus(k)){if($("#vList").classList.contains("on"))focusHead();else{var v=document.querySelector(".view.on button");if(v)v.focus({preventScroll:true});}}}
 function openSheet(html,label,focusSel){var s=$("#sheet");if(!sheetOn())opener=fkey(document.activeElement);s.innerHTML='<div class="grab"></div><button class="x" id="sx" aria-label="Close">\u00d7</button>'+html;s.setAttribute("aria-label",label);s.classList.add("on");$("#scrim").classList.add("on");$("#main").classList.add("paneled");$("#sx").onclick=closeSheet;hideSnack();
- var h=focusSel?$(focusSel):s.querySelector("h2");if(h){if(h.tagName==="H2")h.tabIndex=-1;h.focus({preventScroll:true});}}
+ var h=focusSel?$(focusSel):null;if(!h)h=s.querySelector("h2");if(h){if(h.tagName==="H2")h.tabIndex=-1;h.focus({preventScroll:true});}}
 function hideSnack(){clearTimeout(snackT);$("#snack").classList.remove("on");$("#main").classList.remove("snacking");if(S.hold){S.hold=null;renderList();}}
 function snack(text,undo){clearTimeout(snackT);$("#snackT").textContent=text;$("#snack").classList.add("on");$("#main").classList.add("snacking");$("#undo").style.display=undo?"":"none";$("#undo").onclick=function(){$("#snack").classList.remove("on");$("#main").classList.remove("snacking");clearTimeout(snackT);undo();};
  snackT=setTimeout(function(){var a=document.activeElement,lost=a===$("#undo")||a===document.body;hideSnack();if(lost&&!sheetOn())focusHead();},8000);}
 
+// ---- the four answers, as a mark on every row: What, When, Where, All of it? ----
+function marks(it){var c=course(it.c),w=whenOK(it),s=!!it.site,a=checked(it.c),ok=["what"],no=[];
+ (w?ok:no).push("when");(s?ok:no).push("where");(a?ok:no).push(a?"all of it":"whether this course has more");
+ var f=function(k){return '<span class="mk'+(k?" "+k:"")+'" aria-hidden="true"><i></i></span>'};
+ var b=function(k,label){return '<button class="mk'+(k==="all"?" all":"")+'" id="mk-'+k+'-'+it.id+'" data-mk="'+k+'" data-mid="'+it.id+'" aria-label="'+esc(label)+'"><i aria-hidden="true"></i></button>'};
+ return '<div class="marks" role="group" aria-label="Due can answer '+ok.length+' of 4: '+ok.join(", ")+'.'+(no.length?' Not checked: '+no.join(", ")+'.':'')+'">'+f()+
+  (w?f():b("when","When: "+(it.flag?"you flagged this date":"added by you, not checked")+". Open "+it.t+" to settle it"))+
+  (s?f():b("where","Where: not stated. Say where you hand in "+it.t))+
+  (a?f("all"):b("all","All of it? "+c.name+" is not checked. Say whether it has coursework outside Learn"))+'</div>';}
+function saidLine(it){var z=zone(),p=parts(it.saidAt,z),m=Math.round((it.at-it.saidAt)/60000);return "You said handed in "+p.dow+" "+p.hm+" \u00b7 "+dur(Math.abs(m))+(m>=0?" early":" late");}
 function rowHTML(it){var c=course(it.c);
- var src=it.src==="learn"?'<span class="src"><span class="sq" aria-hidden="true"></span>From Learn</span>':'<span class="src"><span class="tri" aria-hidden="true"></span>Added by you</span>';
  return '<div class="row'+(it.done?" done":"")+'" data-id="'+it.id+'">'+
-  '<button class="tick" role="checkbox" aria-checked="'+it.done+'" data-tick="'+it.id+'" aria-label="'+(it.done?"Marked done by you: ":"Mark as done: ")+esc(it.t)+'"><i aria-hidden="true">'+(it.done?"\u2713":"")+'</i></button>'+
+  '<button class="tick" role="checkbox" aria-checked="'+it.done+'" data-tick="'+it.id+'" aria-label="'+(it.done?"Marked as done by you: ":"Mark as done: ")+esc(it.t)+'"><i aria-hidden="true">'+(it.done?"\u2713":"")+'</i></button>'+
   '<button class="body" data-open="'+it.id+'">'+
-   '<span class="ttl">'+esc(it.t)+'</span><span class="crs">'+esc(c.name)+'</span>'+
+   '<span class="ttl">'+esc(it.t)+'</span><span class="crs">'+esc(c.name)+(it.src==="you"?'<span class="src"> \u00b7 added by you</span>':'')+'</span>'+
    '<span class="when">'+whenLine(it)+'</span>'+
-   '<span class="meta"><span class="chip">Hand in: '+esc(it.site)+'</span>'+src+'</span>'+
    (it.flag?'<span class="flagl"><span class="flag" aria-hidden="true"></span>You flagged this date \u00b7 check it on '+esc(srcName(it))+'</span>':'')+
-  '</button></div>';}
+   (it.done&&it.saidAt?'<span class="said">'+saidLine(it)+'</span>':'')+
+   '<span class="meta">'+(it.site?'<span class="chip">Hand in: '+esc(it.site)+'</span>':'<span class="chip no">Hand in: not stated</span>')+'</span>'+
+  '</button>'+marks(it)+'</div>';}
+function ghost(rows){var U_=COURSES.filter(function(c){return !checked(c.id)});if(!U_.length)return "";
+ var A=U_.filter(function(c){return !rows.some(function(i){return i.c===c.id})});if(!A.length)A=U_;
+ A=A.filter(function(c){return !c.learn}).concat(A.filter(function(c){return c.learn}));
+ return '<button class="gh" data-ghost="'+A[0].id+'"><span>Not checked: '+A.slice(0,2).map(function(c){return esc(c.name)}).join(", ")+(A.length>2?" + "+(A.length-2)+" more":"")+'</span><span class="chev" aria-hidden="true">Check</span></button>';}
+function weeklyHTML(){var w=S.weekly,it=item(w.id),at=it.at+7*D,p=parts(at);
+ return '<div class="wk" id="wk" role="group" aria-label="Weekly quiz?"><span><b>Weekly?</b> Add '+esc(w.t)+' for next '+LONG[p.dow]+' as well?<small>'+dateStr(at)+' \u00b7 '+p.hm+' UK \u00b7 it will be marked \u201cadded by you\u201d</small></span><span class="wkb"><button class="btn small" id="wkYes">Yes, add '+esc(w.t)+'</button><button class="btn ghost small" id="wkNo">No</button></span></div>';}
 function renderList(){
- var k=sheetOn()?null:fkey(document.activeElement),sc=$("#vList").scrollTop;
- var n=seen(),tot=COURSES.length,miss=tot-n,add=mine();
+ var k=sheetOn()?null:fkey(document.activeElement),sc=$("#vList").scrollTop,V=vis();
+ var nL=seen(),tot=COURSES.length,nc=nChecked(),all=nc===tot,add=mine(),z=zone(),far=differs(S.now);
  var inList=function(i){return !i.done||i.id===S.hold};
- var open=S.items.filter(inList).sort(function(a,b){return a.at-b.at});
- var done=S.items.filter(function(i){return !inList(i)}).sort(function(a,b){return b.at-a.at});
- var ws=weekStart(S.now),w1=ws+7*D,w2=ws+14*D;
- var g=[["Overdue \u00b7 not marked done",open.filter(function(i){return i.at<=S.now&&!i.done})],
-  ["This week \u00b7 "+range(ws),open.filter(function(i){return (i.at>S.now||i.done)&&i.at<w1})],
-  ["Next week \u00b7 "+range(w1),open.filter(function(i){return i.at>=w1&&i.at<w2})],
-  ["Later",open.filter(function(i){return i.at>=w2})]];
- var sub=miss+" keep dates elsewhere"+(add?" \u00b7 "+add+" added by you":"");
- var ph=parts(S.now,zone());
- $("#today").textContent=dateStr(S.now,zone())+", "+ph.hm+" \u00b7 "+place(zone());
- $("#tzBtn").textContent=S.zset==="auto"?"Times: UK + this computer (Automatic: "+place(AUTOZ)+")":"Times: UK + "+ZONES.filter(function(z){return z[0]===S.zset})[0][1];
+ var open=V.filter(inList).sort(function(a,b){return a.at-b.at});
+ var done=V.filter(function(i){return !inList(i)}).sort(function(a,b){return b.at-a.at});
+ var ws=weekStart(S.now),w1=ws+7*D,w2=ws+14*D,tag=far?" \u00b7 UK dates":"";
+ var isOver=function(i){return i.at<=S.now&&(!i.done||ukDay(i.at)<ws)};
+ var g=[["Overdue \u00b7 not marked done",open.filter(isOver),false],
+  ["This week \u00b7 "+range(ws)+tag,open.filter(function(i){return inWeek(ws)(i)&&(i.at>S.now||i.done)}),true],
+  ["Next week \u00b7 "+range(w1)+tag,open.filter(inWeek(w1)),true],
+  ["Later",open.filter(function(i){return ukDay(i.at)>=w2}),false]];
+ var ph=parts(S.now,z);
+ $("#today").textContent=dateStr(S.now,z)+", "+ph.hm+" \u00b7 "+place(z);
+ $("#tzBtn").textContent=S.zset==="scn"?"Times: UK + "+place(z)+" (scenario)":S.zset==="auto"?"Times: UK + this computer ("+place(AUTOZ)+")":"Times: UK + "+zName();
  var h='<div class="wrap"><div class="col" id="col"><div class="top">';
- h+='<button class="cover" id="cover"><span class="ic" aria-hidden="true"></span><span><b>Learn dates for '+n+' of '+tot+' courses</b><small>'+sub+'</small></span><span class="chev" aria-hidden="true">See what</span></button></div>';
- g.forEach(function(x){if(!x[1].length)return;h+='<div class="grp"><span>'+x[0]+'</span><span>'+x[1].length+'</span></div>';x[1].forEach(function(i){h+=rowHTML(i)});});
- if(!open.length)h+='<p class="empty">Nothing left on this list. Check the strip above first: Due only knows the courses it shows.</p>';
- h+='<button class="fold" id="fold" aria-expanded="'+S.doneOpen+'"><span>Marked done by you ('+done.length+')</span><span>'+(S.doneOpen?"Hide":"Show")+'</span></button>';
+ if(all){var when=dateStr(Math.max.apply(null,COURSES.map(function(c){return S.askAt[c.id]})),z);
+  h+='<button class="cover ok" id="cover"><span class="ic" aria-hidden="true">\u2713</span><span><b>All '+tot+' courses checked by you on '+when+'</b><small>Learn has dates for '+nL+' of '+tot+(add?' \u00b7 '+add+' added by you':'')+'</small></span><span class="chev" aria-hidden="true">Review</span></button>';}
+ else h+='<button class="cover" id="cover"><span class="ic" aria-hidden="true" style="background:conic-gradient(var(--och) '+(nc/tot*100)+'%,transparent 0)"></span><span><b>Learn has dates for '+nL+' of '+tot+' courses</b><small>You have checked '+nc+' of '+tot+(add?' \u00b7 '+add+' added by you':'')+'</small></span><span class="chev" aria-hidden="true">See what</span></button>';
+ h+='<div class="lg" id="lg"><span class="lgk"><i class="kf" aria-hidden="true"></i>Due can answer<i class="kh" aria-hidden="true"></i>not yet: click it</span><button class="addb" id="addBtn">+ Add</button><span class="lgc" id="lgc"><span>What</span><span>When</span><span>Where</span><span class="all">All of it?</span></span></div></div>';
+ g.forEach(function(x){if(!x[1].length&&!x[2])return;h+='<div class="grp"><span>'+x[0]+'</span><span>'+x[1].length+'</span></div>';
+  if(!x[1].length)h+='<p class="none">Nothing that Due knows about</p>';
+  x[1].forEach(function(i){h+=rowHTML(i);if(S.weekly&&S.weekly.id===i.id)h+=weeklyHTML();});
+  if(x[2])h+=ghost(x[1]);});
+ h+='<button class="fold" id="fold" aria-expanded="'+S.doneOpen+'"><span>Marked as done by you ('+done.length+')</span><span>'+(S.doneOpen?"Hide":"Show")+'</span></button>';
  if(S.doneOpen)done.forEach(function(i){h+=rowHTML(i)});
- h+='<p class="mfoot">Prototype \u00b7 invented course data \u00b7 not connected to Learn</p><div class="pad"></div></div>'+railHTML(ws,miss)+'</div>';
+ h+='<p class="mfoot">Prototype \u00b7 invented course data \u00b7 not connected to Learn</p><div class="pad"></div></div>'+railHTML(ws,tot-nc,far)+'</div>';
  $("#listBody").innerHTML=h;$("#vList").scrollTop=sc;
  renderNC();
  if(k&&!refocus(k))focusHead();
 }
 function arc(a0,a1){var r=62,p=function(a){var q=(a-90)*Math.PI/180;return (84+r*Math.cos(q)).toFixed(2)+" "+(84+r*Math.sin(q)).toFixed(2)};return "M"+p(a0)+"A"+r+" "+r+" 0 "+(a1-a0>180?1:0)+" 1 "+p(a1);}
 function seg(a0,a1,cls){if(a1-a0<4)return "";return '<path class="'+cls+'" d="'+arc(a0+1.5,a1-1.5)+'"/>';}
-function reHTML(i,over){return '<button class="re" data-ropen="'+i.id+'"><span class="'+(over?"dm":"ci")+'" aria-hidden="true"></span><span><b>'+esc(i.t)+'</b>'+esc(course(i.c).name)+'<small>'+(over?"was due ":"")+dateStr(i.at)+" \u00b7 "+parts(i.at).hm+" UK"+(differs(i.at)?" \u00b7 "+localBit(i.at):"")+'</small></span></button>';}
-function railHTML(ws,miss){
- var lim=ws+14*D,win=S.items.filter(function(i){return i.at<lim}),dn=win.filter(function(i){return i.done}).length,tot=win.length,todo=tot-dn;
- var open=S.items.filter(function(i){return !i.done}).sort(function(a,b){return a.at-b.at});
- var G=[["over","Overdue",open.filter(function(i){return i.at<=S.now})],["soon","Due in 2 days",open.filter(function(i){return i.at>S.now&&i.at<=S.now+2*D})],["rest","Not handed in",open.filter(function(i){return i.at>S.now+2*D})]];
- var known=miss?300:360,dA=tot?known*dn/tot:0;
+function reHTML(i){var over=i.at<=S.now;return '<button class="re" data-ropen="'+i.id+'"><span class="'+(over?"dm":"ci")+'" aria-hidden="true"></span><span><b>'+esc(i.t)+'</b>'+esc(course(i.c).name)+'<small>'+(over?"was due ":"")+dateStr(i.at)+" \u00b7 "+parts(i.at).hm+" UK"+(differs(i.at)?" \u00b7 "+localBit(i.at):"")+'</small></span></button>';}
+// the ring counts this UK week only, and the first group under it lists exactly its "not marked done" part
+function railHTML(ws,un,far){
+ var V=vis(),tw=V.filter(inWeek(ws)),dn=tw.filter(function(i){return i.done}).length,tot=tw.length,todo=tot-dn;
+ var open=V.filter(function(i){return !i.done}).sort(function(a,b){return a.at-b.at});
+ var G=[["week","Not marked done this week",open.filter(inWeek(ws))],["over","Overdue, earlier weeks",open.filter(function(i){return ukDay(i.at)<ws})],["next","Next week",open.filter(inWeek(ws+7*D))]];
+ var known=360-un*16,dA=tot?known*dn/tot:0,ucs=un+(un===1?" course":" courses")+" not checked";
  var h='<aside class="rail'+(S.railOpen?" open":"")+'" id="rail" aria-label="This week at a glance">'+
- '<button id="railTog" aria-expanded="'+S.railOpen+'"><span>This week \u00b7 '+dn+' of '+tot+' marked done</span><span>'+(S.railOpen?"Hide":"Show")+'</span></button>'+
- '<div class="rbody"><div class="rhd"><h2>This week</h2><p class="rsub">'+range(ws)+'</p></div>'+
- '<div class="donutw"><svg id="donut" class="donut" viewBox="0 0 168 168" width="168" height="168" role="img" aria-label="'+dn+' of '+tot+' marked done by you. '+todo+' still to hand in. '+miss+' courses not shown.">'+
- seg(0,dA,"sd")+seg(dA,known,"st")+(miss?seg(known,360,"sn"):"")+
- '<text class="n1" x="84" y="82">'+dn+' of '+tot+'</text><text class="n2" x="84" y="100">marked done</text><text class="n2" x="84" y="115">by you</text></svg></div>'+
- '<ul class="leg" id="leg"><li><span class="k d" aria-hidden="true"></span>Marked done by you<b>'+dn+'</b></li><li><span class="k t" aria-hidden="true"></span>Still to hand in<b>'+todo+'</b></li>'+(miss?'<li><span class="k n" aria-hidden="true"></span>'+miss+' courses not shown<b>?</b></li>':'')+'</ul>'+
- '<p class="cap" id="cap">Counts deadlines due up to '+dateStr(lim-1)+' that Due knows about.</p>';
+ '<button id="railTog" aria-expanded="'+S.railOpen+'"><span>This week \u00b7 '+dn+' of '+tot+' marked as done</span><span>'+(S.railOpen?"Hide":"Show")+'</span></button>'+
+ '<div class="rbody"><div class="rhd"><h2>This week</h2><p class="rsub">'+range(ws)+(far?" \u00b7 UK dates":"")+'</p></div>'+
+ '<div class="donutw"><svg id="donut" class="donut" viewBox="0 0 168 168" width="168" height="168" role="img" aria-label="'+dn+' of '+tot+' marked as done by you. '+todo+' not marked done.'+(un?' '+ucs+'.':'')+'">'+
+ seg(0,dA,"sd")+(tot?seg(dA,known,"st"):'<path class="s0" d="'+arc(1.5,known-1.5)+'"/>')+(un?seg(known,360,"sn"):"")+
+ '<text class="n1" x="84" y="82">'+dn+' of '+tot+'</text><text class="n2" x="84" y="100">marked as done</text><text class="n2" x="84" y="115">by you</text></svg></div>'+
+ '<ul class="leg" id="leg"><li><span class="k d" aria-hidden="true"></span>Marked as done by you<b>'+dn+'</b></li><li><span class="k t" aria-hidden="true"></span>Not marked done<b>'+todo+'</b></li>'+(un?'<li><span class="k n" aria-hidden="true"></span>'+ucs+'<b>?</b></li>':'')+'</ul>'+
+ '<p class="cap" id="cap">Counts work due '+range(ws)+' that Due knows about.</p>';
  G.forEach(function(x){var on=S.rg[x[0]];h+='<div class="rg"><button class="rgh" data-rg="'+x[0]+'" aria-expanded="'+on+'"><span>'+x[1]+' ('+x[2].length+')</span><span>'+(on?"Hide":"Show")+'</span></button>';
-  if(on){if(!x[2].length)h+='<p class="rnone">None that Due knows about</p>';x[2].forEach(function(i){h+=reHTML(i,x[0]==="over")});}h+='</div>';});
+  if(on){if(!x[2].length)h+='<p class="rnone">None that Due knows about</p>';x[2].forEach(function(i){h+=reHTML(i)});}h+='</div>';});
  return h+'</div></aside>';}
 var BELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>';
-function notes(){var out=[],open=S.items.filter(function(i){return !i.done}).sort(function(a,b){return a.at-b.at});
+function notes(){var out=[],open=vis().filter(function(i){return !i.done}).sort(function(a,b){return a.at-b.at});
  open.filter(function(i){return i.at<=S.now}).forEach(function(i){out.push({k:"o"+i.id,id:i.id,t:i.t,s:left(i).toLowerCase()+" \u00b7 not marked done"})});
  var nx=open.filter(function(i){return i.at>S.now&&i.at<=S.now+2*D})[0];
  if(nx)out.push({k:"n"+nx.id,id:nx.id,t:nx.t,s:"due in "+dur(Math.round((nx.at-S.now)/60000))+" \u00b7 "+(differs(nx.at)?localBit(nx.at):parts(nx.at).hm+" UK")});
- open.filter(function(i){return i.src==="you"}).forEach(function(i){out.push({k:"a"+i.id,id:i.id,t:i.t,s:"was added by you \u00b7 check its date"})});
- S.items.filter(function(i){return i.flag}).forEach(function(i){out.push({k:"f"+i.id,id:i.id,t:i.t,s:"date flagged by you \u00b7 check it on "+srcName(i)})});
+ open.filter(function(i){return i.at>S.now&&differs(i.at)}).forEach(function(i){var cc=clockChange(i);if(cc)out.push({k:"c"+i.id,id:i.id,t:i.t,s:cc.text})});
+ open.filter(function(i){return i.src==="you"&&!i.ok}).forEach(function(i){out.push({k:"a"+i.id,id:i.id,t:i.t,s:"was added by you \u00b7 check its date"})});
+ vis().filter(function(i){return i.flag}).forEach(function(i){out.push({k:"f"+i.id,id:i.id,t:i.t,s:"date flagged by you \u00b7 check it on "+srcName(i)})});
  return out.filter(function(n){return !S.ncClear[n.k]});}
-function renderNC(){var ns=notes(),sig=ns.map(function(n){return n.k}).join(","),el=$("#nc");
- if(S.ncHide!==null&&S.ncHide!==sig)S.ncHide=null;
- if(S.ncHide!==null){el.innerHTML="";return;}
+function renderNC(){var ns=notes(),el=$("#nc");
  if(!S.ncOpen){el.innerHTML='<button class="ncpill" id="ncPill" aria-expanded="false">'+BELL+'Notifications<i>'+ns.length+'</i></button>';return;}
  var h='<section class="nccard" id="ncCard" aria-label="Notifications"><div class="nchead">'+BELL+'<h2 id="ncH" tabindex="-1">Notifications <span>'+ns.length+'</span></h2><button id="ncMin" aria-label="Minimise notifications">\u2013</button><button id="ncX" aria-label="Close notifications">\u00d7</button></div>';
  if(!ns.length)h+='<p class="ncempty">Nothing new.</p>';
  ns.forEach(function(n){h+='<button class="ncitem" data-nopen="'+n.id+'" data-k="'+n.k+'"><b>'+esc(n.t)+'</b>'+esc(n.s)+'</button>'});
  if(ns.length)h+='<div class="ncfoot"><button class="link" id="ncClear">Clear all</button></div>';
  el.innerHTML=h+'</section>';}
-function setDone(id,val){var it=item(id);
- if(val){if(S.hold)S.hold=null;it.done=true;S.hold=id;renderList();snack("Marked as done by you",function(){S.hold=null;it.done=false;renderList();refocus('[data-tick="'+id+'"]');});}
- else{it.done=false;if(S.hold===id)S.hold=null;renderList();hideSnack();}}
-function removeItem(id){var i=S.items.indexOf(item(id));if(i<0)return;var it=S.items.splice(i,1)[0];renderList();snack("Removed from your list",function(){S.items.push(it);renderList();refocus('[data-open="'+id+'"]');});}
+function setDone(id,val,said){var it=item(id);
+ if(val){if(S.hold)S.hold=null;it.done=true;it.saidAt=said?S.now:null;S.hold=id;renderList();snack("Marked as done by you",function(){S.hold=null;it.done=false;it.saidAt=null;renderList();refocus('[data-tick="'+id+'"]');});}
+ else{it.done=false;it.saidAt=null;if(S.hold===id)S.hold=null;renderList();hideSnack();}}
+function removeItem(id){var i=S.items.indexOf(item(id));if(i<0)return;var it=S.items.splice(i,1)[0];if(S.weekly&&S.weekly.id===id)S.weekly=null;renderList();snack("Removed from your list",function(){S.items.push(it);renderList();refocus('[data-open="'+id+'"]');});}
 
-function passport(id,focusSel){var it=item(id),c=course(it.c),u=parts(it.at),l=parts(it.at,zone()),site=SITES[it.site];
+// ---- hand-in card: the deadline as written, then on two clocks along one day ----
+function barSVG(start,z,at){var W=340,x=function(ms){return ((ms-start)/(24*H)*W)},h='<svg class="tlb" viewBox="0 0 340 38" aria-hidden="true"><rect x="1" y="3" width="338" height="17" rx="3" class="day"/>';
+ for(var t=start;t<start+24*H;t+=H){var hm=parts(t,z).hm,hr=Number(hm.slice(0,2)),t0=t-Number(hm.slice(3))*60000,x0=Math.max(1,x(t0)),x1=Math.min(339,x(t0+H));
+  if((hr>=22||hr<6)&&x1>x0)h+='<rect x="'+x0.toFixed(1)+'" y="3.8" width="'+(x1-x0+0.4).toFixed(1)+'" height="15.4" class="night"/>';
+  if(hr%6===0&&x(t0)>18&&x(t0)<W-18)h+='<path d="M'+x(t0).toFixed(1)+' 20v4" class="tk"/><text x="'+x(t0).toFixed(1)+'" y="36">'+p2(hr)+':00</text>';}
+ if(S.now>=start&&S.now<=start+24*H){var xn=Math.min(W-6,Math.max(6,x(S.now))).toFixed(1);h+='<path d="M'+xn+' 0v23" class="pn"/><circle cx="'+xn+'" cy="11.5" r="5" class="pnc"/>';}
+ var xd=x(at).toFixed(1);return h+'<path d="M'+xd+' 0v23" class="pd"/><path d="M'+xd+' 4.5l6.5 7-6.5 7-6.5-7z" class="pdd"/></svg>';}
+function clocksHTML(it){var z=zone(),u=parts(it.at),l=parts(it.at,z),nu=parts(S.now),nl=parts(S.now,z);
+ if(!differs(it.at)&&!differs(S.now))return '<div class="clocks" id="pClocks"><div class="clock one" id="pUK"><b>'+u.hm+'</b><span>UK time</span><i>'+u.dow+' '+u.day+' '+u.mon+(S.zset==="scn"||S.zset==="auto"?" \u00b7 same as this computer":" \u00b7 same in "+zName())+'</i></div></div>';
+ var gap=it.at-S.now,start=Math.floor(((gap>0&&gap<=20*H)?S.now-2*H:it.at-14*H)/H)*H;
+ return '<div class="clocks tl" id="pClocks" role="group" aria-label="The deadline is '+u.hm+' '+u.dow+' '+u.day+' '+u.mon+' UK time, which is '+l.hm+' '+l.dow+' '+l.day+' '+l.mon+' in '+place(z)+'. Now it is '+nu.hm+' '+nu.dow+' in the UK and '+nl.hm+' '+nl.dow+' in '+place(z)+'.">'+
+  '<div class="clock" id="pUK"><b>'+u.hm+'</b><span>UK time</span><i>'+u.dow+' '+u.day+' '+u.mon+' \u00b7 now '+nu.dow+' '+nu.hm+'</i>'+barSVG(start,UKZ,it.at)+'</div>'+
+  '<div class="clock me" id="pMe"><b>'+l.hm+'</b><span>'+meLabel()+'</span><i>'+l.dow+' '+l.day+' '+l.mon+' \u00b7 now '+nl.dow+' '+nl.hm+'</i>'+barSVG(start,z,it.at)+'</div>'+
+  '<p class="tlk" id="pKey"><span class="kc" aria-hidden="true"></span>now<span class="kd" aria-hidden="true"></span>deadline<span class="kn" aria-hidden="true"></span>night, 22:00 to 06:00</p></div>';}
+function passport(id,focusSel){var it=item(id),c=course(it.c),site=it.site?SITES[it.site]:null,cc=differs(it.at)?clockChange(it):null,n=it.checks.length+it.mine.length;
  var h='<h2>'+esc(it.t)+'</h2><p class="sub">'+esc(c.name)+'</p>'+
- '<div class="count" id="pCount">'+left(it)+'</div>';
- if(differs(it.at))h+='<div class="clocks" id="pClocks"><div class="clock" id="pUK"><b>'+u.hm+'</b><span>UK time</span><i>'+u.dow+' '+u.day+' '+u.mon+'</i></div>'+
- '<div class="clock me" id="pMe"><b>'+l.hm+'</b><span>'+(S.zset==="auto"?"on this computer ("+place(zone())+")":"your time ("+place(zone())+")")+'</span><i>'+l.dow+' '+l.day+' '+l.mon+'</i></div></div>';
- else h+='<div class="clocks" id="pClocks"><div class="clock one" id="pUK"><b>'+u.hm+'</b><span>UK time</span><i>'+u.dow+' '+u.day+' '+u.mon+(S.zset==="auto"?" \u00b7 same as this computer":" \u00b7 same in "+ZONES.filter(function(z){return z[0]===S.zset})[0][1])+'</i></div></div>';
- h+='<div class="lab">Where</div><div class="where" id="pWhere"><b>Hand in on '+esc(it.site)+'</b><span>'+esc(site.login)+'</span></div>';
- if(it.checks.length){h+='<div class="lab">Before you hand in</div><ul class="checks" id="pChecks">';it.checks.forEach(function(k){h+='<li>'+esc(k)+'</li>'});h+='</ul>';}
- h+='<button class="btn" id="pOpen">Open '+esc(it.site)+' \u2197</button>';
+ '<div class="count" id="pCount">'+left(it)+'</div>'+
+ '<div id="pRaw"><div class="lab">As the course wrote it</div><div class="raw"><span>'+esc(it.raw)+'</span>'+(it.tz?'<em class="ok">time zone given: '+esc(it.tz)+'</em>':'<em>no time zone given</em>')+'</div></div>'+
+ '<div class="lab">Due reads it as</div>'+clocksHTML(it);
+ if(cc)h+='<div class="dst" id="pDst" role="note">'+esc(cc.text)+'</div>';
+ h+='<div class="lab">Where</div>';
+ if(site)h+='<div class="where" id="pWhere"><b>Hand in on '+esc(it.site)+'</b>'+(it.siteBy?'<button class="link" id="pChange">set by you \u00b7 change</button>':'<span>'+esc(site.login)+'</span>')+'</div>'+
+  (it.site==="Learn"&&!it.siteBy?'<div class="path" id="pPath">Learn \u203a '+esc(c.name)+' \u203a Assessment \u203a '+esc(it.t)+'</div>':'');
+ else h+='<div class="where" id="pWhere"><b class="no"><span class="q" aria-hidden="true">?</span>Not stated on Learn</b></div>';
+ h+='<div class="lab">Before you hand in</div><ul class="checks" id="pChecks">';
+ it.checks.forEach(function(k){h+='<li>'+esc(k)+'</li>'});
+ it.mine.forEach(function(k,i){h+='<li class="own"><span>'+esc(k)+' <small>(yours)</small></span><button class="link" data-rm="'+i+'" aria-label="Remove your check: '+esc(k)+'">Remove</button></li>'});
+ h+='</ul>'+(n<3?'<div class="addc" id="pAddC"><label for="pCk">Add your own check \u00b7 three at most</label><div class="addr2"><input id="pCk" maxlength="40" autocomplete="off"><button class="btn ghost small" id="pCkAdd">Add</button></div></div>':'<p class="hint" id="pFull">Three checks at most.</p>');
+ h+=site?'<button class="btn" id="pOpen">Open '+esc(it.site)+' \u2197</button>':'<button class="btn" id="pSay">Say where you hand in</button>';
  if(it.flag)h+='<div class="flagbox" id="pFlag" role="status"><span class="flag" aria-hidden="true"></span><span>You flagged this date \u00b7 check it on '+esc(srcName(it))+'</span></div>';
- if(it.src==="you")h+='<div class="foot" id="pSrc"><span><span class="tri" aria-hidden="true"></span> Date added by you \u00b7 from '+esc(it.from||"another site")+'</span></div>'+
+ if(it.src==="you")h+='<div class="foot" id="pSrc"><span><span class="tri" aria-hidden="true"></span> Date added by you \u00b7 from '+esc(it.from||"another site")+'</span>'+(it.ok?'<button class="link" id="pOkOff">Checked by you \u00b7 undo</button>':'<button class="link" id="pOk">I have checked this date</button>')+'</div>'+
   '<div class="two"><button class="btn ghost small" id="pEdit">Edit</button><button class="btn ghost small" id="pRemove">Remove from my list</button></div>';
  else h+='<div class="foot" id="pSrc"><span><span class="sq" aria-hidden="true"></span> Date from Learn \u00b7 checked today</span>'+(it.flag?'<button class="link" id="pFlagOff">Remove flag</button>':'<button class="link" id="pWrong">Date looks wrong?</button>')+'</div>';
  var sc=cur&&cur.id===id?$("#sheet").scrollTop:0;
  openSheet(h,"Hand-in card: "+it.t,focusSel);cur={kind:"passport",id:id};$("#sheet").scrollTop=sc;setScr("S6");
- $("#pOpen").onclick=function(){closeSheet(true);site_(id);};
- if(it.src==="you"){$("#pRemove").onclick=function(){closeSheet(true);removeItem(id);$("#undo").focus({preventScroll:true});};$("#pEdit").onclick=function(){card({edit:id});};}
+ if(site)$("#pOpen").onclick=function(){closeSheet(true);site_(id);};else $("#pSay").onclick=function(){whereAsk(id);};
+ if($("#pChange"))$("#pChange").onclick=function(){whereAsk(id);};
+ if($("#pCkAdd")){var addCk=function(){var v=$("#pCk").value.trim();if(!v){$("#pCk").focus();return;}it.mine.push(v);passport(id,it.checks.length+it.mine.length<3?"#pCk":"#pOpen");};$("#pCkAdd").onclick=addCk;$("#pCk").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();addCk();}};}
+ [].forEach.call($("#sheet").querySelectorAll("[data-rm]"),function(b){b.onclick=function(){it.mine.splice(Number(b.dataset.rm),1);passport(id,"#pCk");};});
+ if(it.src==="you"){$("#pRemove").onclick=function(){closeSheet(true);removeItem(id);$("#undo").focus({preventScroll:true});};$("#pEdit").onclick=function(){card({edit:id});};
+  if(it.ok)$("#pOkOff").onclick=function(){it.ok=false;renderList();passport(id,"#pOk");};else $("#pOk").onclick=function(){it.ok=true;renderList();passport(id,"#pOkOff");};}
  else if(it.flag)$("#pFlagOff").onclick=function(){it.flag=false;renderList();passport(id,"#pWrong");};
  else $("#pWrong").onclick=function(){it.flag=true;renderList();passport(id,"#pFlagOff");};
 }
-function site_(id){var it=item(id),c=course(it.c),site=SITES[it.site];
+function whereAsk(id){var it=item(id);
+ openSheet('<h2>Where do you hand it in?</h2><p class="sub">'+esc(it.t)+' \u00b7 '+esc(course(it.c).name)+'</p><p class="cvi">Learn does not say. Your answer is kept as \u201cset by you\u201d and you can change it.</p><div class="opts" id="wOpts">'+
+  [["Learn","Learn"],["Gradescope","Gradescope"],["STACK","STACK"],["GitHub","GitHub"],["Other site","Other"]].map(function(s){return '<button class="btn ghost small" data-site="'+s[0]+'">'+s[1]+'</button>'}).join("")+'</div>',"Say where you hand in "+it.t);
+ cur={kind:"where",id:id};
+ [].forEach.call($("#sheet").querySelectorAll("[data-site]"),function(b){b.onclick=function(){var old=it.site,oldBy=it.siteBy;it.site=b.dataset.site;it.siteBy="you";closeSheet(true);renderList();
+  snack("Hand-in place set by you: "+it.site,function(){it.site=old;it.siteBy=oldBy;renderList();refocus("#mk-where-"+id)||refocus('[data-open="'+id+'"]')||focusHead();});refocus('[data-open="'+id+'"]')||focusHead();};});}
+function addAsk(){
+ openSheet('<h2>Add from another site</h2><p class="sub">Two clicks from the list to the page</p><p class="cvi">Open the page that states the deadline, select the date and send it to Due. Two mock pages stand for other sites here.</p><div class="opts" id="aOpts"><button class="btn ghost small" data-ext="STACK">STACK \u00b7 mock quiz page</button><button class="btn ghost small" data-ext="GitHub">GitHub \u00b7 mock lab page</button></div>',"Add from another site");
+ cur={kind:"add"};
+ [].forEach.call($("#sheet").querySelectorAll("[data-ext]"),function(b){b.onclick=function(){closeSheet(true);toExt(b.dataset.ext,true);};});}
+// ---- the crossing: a mock hand-in site with its own bare deadline, a file chooser and Submit ----
+function site_(id,focusSel){var it=item(id),c=course(it.c),site=SITES[it.site],u=parts(it.at),z=zone(),l=parts(it.at,z),g=S.guard,df=differs(it.at);
+ var clocks=g?'<div class="gd" id="gClocks"><span class="gdb">Added by Due</span><span><b>'+u.hm+'</b> UK time</span>'+(df?'<span><b>'+l.hm+'</b> '+meLabel()+(l.key!==u.key?", "+l.dow+" "+l.day+" "+l.mon:"")+'</span>':'<span>same as this computer</span>')+'</div>':'';
+ var all=it.checks.concat(it.mine),checks=g&&all.length?'<div class="gd col" id="gChecks"><span class="gdb">Added by Due</span><b>Before you hand in</b><ul class="checks">'+all.map(function(k){return '<li>'+esc(k)+'</li>'}).join("")+'</ul></div>':'';
  $("#vSite").innerHTML='<div class="chrome"><div class="tab">'+esc(it.site)+'</div><div class="addr"><button class="back" id="siteBack">\u2039 Back to Due</button><div class="url">'+esc(site.url)+'</div></div></div>'+
- '<div class="extbody"><h2>'+esc(it.site)+'</h2><p class="hint">'+esc(c.name)+'</p><p><b>'+esc(it.t)+'</b></p><p>Due '+dateStr(it.at)+' at '+parts(it.at).hm+' (UK time)</p><div class="box">Upload area. The student hands in here. Due cannot see this page.</div><button class="btn ghost" id="siteBack2" style="max-width:260px">Back to Due</button></div>';
- show("vSite");$("#siteBack2").focus({preventScroll:true});
- var back=function(){show("vList");var o=$('[data-open="'+id+'"]');if(o)o.focus({preventScroll:true});else focusHead();if(!it.done)ask(id);};$("#siteBack").onclick=back;$("#siteBack2").onclick=back;}
+ '<div class="proto" id="gBar"><span class="ptag">Prototype</span><button id="gSw" role="switch" aria-checked="'+g+'"><i aria-hidden="true"></i><span>Alternative: checks on this page (Idea 6)</span><em>'+(g?"On":"Off")+'</em></button></div>'+
+ '<div class="extbody"><h2>'+esc(it.site)+'</h2><p class="hint">'+esc(c.name)+'</p><p><b>'+esc(it.t)+'</b></p><p id="sDue">Due '+u.day+' '+u.mon+' '+u.hm+'</p>'+clocks+
+ '<div class="gup"><div class="box up" id="sUp"><div class="upr"><button class="sbtn light" id="sFile">Choose file</button><span id="sName">'+(it.file?"report.pdf":"No file chosen")+'</span></div><button class="sbtn" id="sSubmit">Submit</button><div class="errm" id="sErr" role="alert">Choose a file first.</div>'+
+ '<p class="sdone" id="sDone" role="status">'+(it.subAt?'Submitted '+parts(it.subAt,z).hm+' (simulated). Nothing was uploaded.':'')+'</p></div>'+checks+'</div>'+
+ '<p class="hint" id="sSee">'+(g?'Idea 6 needs a browser extension that writes on this page. It still cannot see whether you handed in.':'Simulated page: nothing is uploaded. Due cannot see this page.')+'</p><button class="btn ghost" id="siteBack2" style="max-width:260px">Back to Due</button></div>';
+ if(!$("#vSite").classList.contains("on"))enter("vSite");
+ (focusSel?$(focusSel):$("#sFile")).focus({preventScroll:true});
+ $("#gSw").onclick=function(){S.guard=!S.guard;site_(id,"#gSw");};
+ $("#sFile").onclick=function(){it.file=true;site_(id,"#sSubmit");};
+ // Submit is simulated: four minutes pass on the scenario clock
+ $("#sSubmit").onclick=function(){if(!it.file){$("#sErr").classList.add("on");$("#sFile").focus();return;}if(!it.subAt){S.now+=4*60000;it.subAt=S.now;}site_(id,"#siteBack2");};
+ siteBack=function(){siteBack=null;show("vList");renderList();var o=$('[data-open="'+id+'"]');if(o)o.focus({preventScroll:true});else focusHead();if(!it.done)ask(id);};
+ var go=function(){leave(siteBack);};$("#siteBack").onclick=go;$("#siteBack2").onclick=go;}
 function ask(id){var it=item(id);
  openSheet('<h2>Did you hand it in?</h2><p class="sub">'+esc(it.t)+' \u00b7 '+esc(it.site)+'</p><p id="aWhy" style="font-size:14px;margin:0">Due cannot see '+esc(it.site)+', so only you can say.</p><div class="two"><button class="btn" id="aYes">Yes, mark done</button><button class="btn ghost" id="aNo">Not yet</button></div>',"Did you hand it in?");
  cur={kind:"ask",id:id};setScr("S8");
- $("#aYes").onclick=function(){closeSheet(true);setDone(id,true);refocus('[data-tick="'+id+'"]')||focusHead();};$("#aNo").onclick=closeSheet;}
-function coverage(){
- var h='<h2>What Due can\u2019t see</h2><p class="sub">Learn dates for '+seen()+' of '+COURSES.length+' courses</p><ul class="cv" id="cvList">';
- COURSES.forEach(function(c){var m=mine(c.id);
-  if(c.learn)h+='<li class="y"><span class="m" aria-hidden="true">\u2713</span><span class="t">'+esc(c.name)+'<small>Dates from Learn \u00b7 other sites not checked</small></span></li>';
-  else if(m)h+='<li class="p"><span class="m" aria-hidden="true"><span class="tri"></span></span><span class="t">'+esc(c.name)+'<small>'+m+(m===1?" date":" dates")+' added by you \u00b7 may be more</small><button class="cvb" data-ext="'+c.ext+'">Add another from '+c.ext+'</button></span></li>';
-  else h+='<li class="n"><span class="m" aria-hidden="true">?</span><span class="t">'+esc(c.name)+'<small>No dates \u00b7 '+esc(c.where)+'</small><button class="cvb" data-ext="'+c.ext+'">Add one from '+c.ext+'</button></span></li>';});
- h+='</ul><div class="say" id="cvSay">An empty week here may not be an empty week. Two courses keep their deadlines on another site.</div>';
- openSheet(h,"What Due cannot see");cur={kind:"coverage"};setScr("S2");
- [].forEach.call($("#sheet").querySelectorAll(".cvb"),function(b){b.onclick=function(){closeSheet(true);toExt(b.dataset.ext,true);};});}
-var extKey="STACK";
+ $("#aYes").onclick=function(){closeSheet(true);setDone(id,true,true);refocus('[data-tick="'+id+'"]')||focusHead();};$("#aNo").onclick=closeSheet;}
+// ---- Q4 without staff: Due only reads Learn, so the student answers one question per course ----
+function coverage(cid,focusSel){
+ var keep=sheetOn()&&cur&&cur.kind==="coverage"?$("#sheet").scrollTop:null,tot=COURSES.length;
+ var h='<h2>What Due can\u2019t see</h2><p class="sub" id="cvSub">Learn has dates for '+seen()+' of '+tot+' courses \u00b7 you have checked '+nChecked()+' of '+tot+'</p><p class="cvi">Due only reads Learn. For each course, only you can say whether that is all of it.</p><ul class="cv" id="cvList">';
+ COURSES.forEach(function(c){var m=mine(c.id),a=S.ask[c.id],ok=checked(c.id);
+  h+='<li id="cv-'+c.id+'" class="'+(ok?"y":"n")+'"><div class="cvh"><span class="m" aria-hidden="true">'+(ok?"\u2713":"?")+'</span><span class="t">'+esc(c.name)+'<small'+(c.learn?'':' class="no"')+'>'+(c.learn?"Learn has dates":"No dates on Learn")+(m?" \u00b7 "+m+" added by you":"")+'</small></span></div>'+
+  '<div class="cvq" id="cvq-'+c.id+'">Any coursework outside Learn?</div><div class="cva" role="radiogroup" aria-labelledby="cvq-'+c.id+'">'+
+  [["no","No, nothing"],["yes","Yes, and I have added it"],["unsure","Not sure"]].map(function(o){return '<button role="radio" aria-checked="'+(a===o[0])+'" data-ask="'+c.id+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'+
+  (a==="yes"&&!m?'<p class="cvn">Nothing added for this course yet.</p>':'')+
+  (c.ext?'<button class="cvb" data-ext="'+c.ext+'">Add '+(m?"another":"one")+' from '+c.ext+'</button>':'')+'</li>';});
+ h+='</ul><div class="say" id="cvSay">An empty week here may not be an empty week. Due cannot tell which courses set work on other sites, so it asks you.</div>';
+ openSheet(h,"What Due cannot see",focusSel||(cid?'[data-ask="'+cid+'"]':null));cur={kind:"coverage"};setScr("S2");
+ if(keep!==null)$("#sheet").scrollTop=keep;else if(cid){var li=$("#cv-"+cid);$("#sheet").scrollTop=Math.max(0,li.offsetTop-70);}
+ [].forEach.call($("#sheet").querySelectorAll(".cvb"),function(b){b.onclick=function(){closeSheet(true);toExt(b.dataset.ext,true);};});
+ [].forEach.call($("#sheet").querySelectorAll("[data-ask]"),function(b){b.onclick=function(){var c=b.dataset.ask,v=b.dataset.v;
+  if(S.ask[c]===v){delete S.ask[c];delete S.askAt[c];}else{S.ask[c]=v;S.askAt[c]=S.now;}
+  renderList();coverage(null,'[data-ask="'+c+'"][data-v="'+v+'"]');};});}
+var extKey="STACK",dragSel=false;
 function toExt(key,note){extKey=key;var x=EXT[key];
  $("#vExt").innerHTML='<div class="chrome"><div class="tab">'+esc(x.tab)+'</div><div class="addr"><button class="back" id="extBack">\u2039 Back to Due</button><div class="url">'+esc(x.url)+'</div></div></div>'+
  '<div class="note'+(note?" on":"")+'" id="extNote">'+esc(x.note)+'</div>'+
- '<div class="extbody"><h2>'+esc(x.h)+'</h2><p class="hint">'+esc(x.crs)+'</p><p>'+esc(x.p1)+'</p>'+
- '<p>'+esc(x.a)+'<span class="pickw" id="pickw"><button id="pick" class="pickb" aria-pressed="false" aria-label="Select the date text: '+esc(x.pick)+'">'+esc(x.pick)+'</button></span>'+esc(x.b)+'</p>'+
- '<div class="box" id="pickHelp">Click the date to select it, as you would drag across text.</div></div>';
- show("vExt");$("#pick").onclick=function(){if($("#pop"))unpick();else share();};$("#extBack").onclick=function(){show("vList");refocus("#cover")||focusHead();};$("#pick").focus({preventScroll:true});}
-function unpick(){var p=$("#pick");if(!p)return;var o=$("#pop");if(o)o.remove();p.innerHTML=esc(EXT[extKey].pick);p.setAttribute("aria-pressed","false");var hb=$("#pickHelp");hb.classList.remove("gap");hb.textContent="Click the date to select it, as you would drag across text.";}
+ '<div class="extbody" id="extBody"><h2>'+esc(x.h)+'</h2><p class="hint">'+esc(x.crs)+'</p><p>'+esc(x.p1)+'</p>'+
+ '<p id="pickP">'+esc(x.a)+'<span class="pickw" id="pickw"><button id="pick" class="pickb" aria-pressed="false" aria-label="Select the date text: '+esc(x.pick)+'">'+esc(x.pick)+'</button></span>'+esc(x.b)+'</p>'+
+ '<div class="box" id="pickHelp">Click the date, or drag across the sentence, to select it.</div></div>';
+ enter("vExt");$("#pick").onclick=function(){if(dragSel)return;if($("#pop"))unpick();else share();};
+ $("#extBack").onclick=function(){leave(function(){unpick();show("vList");refocus("#addBtn")||refocus("#cover")||focusHead();});};$("#pick").focus({preventScroll:true});}
+// dragging across the sentence works like clicking the date
+document.addEventListener("mouseup",function(e){if(!$("#vExt").classList.contains("on")||!$("#pickP"))return;var s=window.getSelection();
+ if(!s||s.isCollapsed||!s.toString().trim())return;var p=$("#pickP");if(!(p.contains(s.anchorNode)||p.contains(s.focusNode)||s.containsNode(p,true)))return;
+ s.removeAllRanges();dragSel=true;setTimeout(function(){dragSel=false;},0);if(!$("#pop"))share();});
+function unpick(){var p=$("#pick");if(!p)return;var o=$("#pop");if(o)o.remove();p.innerHTML=esc(EXT[extKey].pick);p.setAttribute("aria-pressed","false");var hb=$("#pickHelp");hb.classList.remove("gap");hb.textContent="Click the date, or drag across the sentence, to select it.";}
 function share(){var x=EXT[extKey],p=$("#pick");
  p.innerHTML="<mark>"+esc(x.pick)+"</mark>";p.setAttribute("aria-pressed","true");
  var o=document.createElement("span");o.className="pop";o.id="pop";o.innerHTML='<button id="shDue"><i aria-hidden="true">Due</i>Send to Due</button>';$("#pickw").appendChild(o);
  var hb=$("#pickHelp");hb.classList.add("gap");hb.textContent="The popup stands for a browser extension, or the Share sheet on a phone.";
- $("#shDue").onclick=function(){var k=extKey;unpick();show("vList");renderList();card({src:k});};}
+ $("#shDue").onclick=function(){var k=extKey;leave(function(){unpick();show("vList");renderList();card({src:k});});};}
 function card(o){
  var ed=o.edit?item(o.edit):null,x=ed?null:EXT[o.src];
  var v=ed?{t:ed.t,at:ed.at,c:ed.c,site:ed.site,from:ed.from}:{t:x.title,at:x.at,c:"",site:o.src,from:x.from};
  var opts='<option value="">Please choose</option>';COURSES.forEach(function(c){opts+='<option value="'+c.id+'"'+(c.id===v.c?" selected":"")+'>'+esc(c.name)+'</option>'});
- var d0=Date.UTC(new Date(v.at).getUTCFullYear(),new Date(v.at).getUTCMonth(),new Date(v.at).getUTCDate()),mins=Math.round((v.at-d0)/60000),days="",times="",first=Math.min(weekStart(S.now),d0);
- for(var d=0;d<35;d++){var ms=first+d*D;days+='<option value="'+ms+'"'+(ms===d0?" selected":"")+'>'+dateStr(ms)+'</option>';}
+ var d0=ukDay(v.at),mins=Math.round((v.at+off(v.at,UKZ)*60000-d0)/60000),days="",times="",first=Math.min(weekStart(S.now),d0);
+ for(var d=0;d<35;d++){var ms=first+d*D;days+='<option value="'+ms+'"'+(ms===d0?" selected":"")+'>'+dateStr(ms+12*H)+'</option>';}
  var tl=[];for(var m=0;m<1440;m+=30)tl.push(m);tl.push(1439);if(tl.indexOf(mins)<0)tl.push(mins);tl.sort(function(a,b){return a-b});
  tl.forEach(function(m){times+='<option value="'+m+'"'+(m===mins?" selected":"")+'>'+p2(Math.floor(m/60))+":"+p2(m%60)+'</option>';});
- var sites="";["STACK","Gradescope","GitHub","Learn"].forEach(function(s){sites+='<option'+(s===v.site?" selected":"")+'>'+s+'</option>'});
+ var sites="";["STACK","Gradescope","GitHub","Learn","Other site"].forEach(function(s){sites+='<option'+(s===v.site?" selected":"")+'>'+s+'</option>'});
  openSheet('<h2>'+(ed?"Edit deadline":"Add to Due")+'</h2>'+(ed?'<p class="sim" id="cSim">Added by you. Change anything that is wrong.</p>':'<p class="sim" id="cSim">Filled in from the text you selected (detection is simulated). Check it.</p>')+
  '<div class="f"><label for="cT">What</label><input id="cT" value="'+esc(v.t)+'" aria-describedby="cTErr"><div class="errm" id="cTErr" role="alert">Give it a name so you can find it on the list.</div></div>'+
  '<div class="f"><span class="lb" id="cWl">When (UK time)</span><div class="ro" id="cW"><span id="cWv">'+dateStr(v.at)+' \u00b7 '+parts(v.at).hm+'</span><button id="cWe" aria-label="Edit date and time">Edit</button></div>'+
@@ -494,44 +688,53 @@ function card(o){
  $("#cAdd").onclick=function(){var c=$("#cC"),ti=$("#cT"),title=ti.value.trim();
   if(!title){ti.classList.add("bad");$("#cTErr").classList.add("on");ti.focus();return;}
   if(!c.value){c.classList.remove("need");c.classList.add("bad");$("#cErr").classList.add("on");c.focus();return;}
-  var at=Number($("#cD").value)+Number($("#cH").value)*60000;
+  var dk=Number($("#cD").value),at=dk+Number($("#cH").value)*60000;at-=off(at,UKZ)*60000;
   if(S.items.some(function(i){return i!==ed&&i.c===c.value&&i.at===at&&i.t===title})){$("#cDup").classList.add("on");return;}
   var nid;
   if(ed){var old={t:ed.t,at:ed.at,c:ed.c,site:ed.site};nid=ed.id;ed.t=title;ed.at=at;ed.c=c.value;ed.site=$("#cS").value;
    show("vList");renderList();closeSheet(true);snack("Changes saved",function(){ed.t=old.t;ed.at=old.at;ed.c=old.c;ed.site=old.site;renderList();refocus('[data-open="'+nid+'"]');});}
   else{nid="q"+Date.now().toString(36)+S.items.length;
-   S.items.push({id:nid,t:title,c:c.value,at:at,site:$("#cS").value,src:"you",from:x.from,checks:x.checks.slice(),done:false});
+   S.items.push({id:nid,t:title,c:c.value,at:at,raw:x.pick,site:$("#cS").value,src:"you",from:x.from,checks:x.checks.slice(),mine:[],done:false});
+   if(x.weekly&&!S.weeklyAsked){S.weeklyAsked=true;S.weekly={id:nid,t:x.weekly};}
    show("vList");renderList();closeSheet(true);setScr("S5");snack("Added to your list",function(){removeItemQuiet(nid);focusHead();});}
-  var r=document.querySelector('[data-id="'+nid+'"]'),vl=$("#vList");if(r){r.scrollIntoView({block:"nearest"});if(r.getBoundingClientRect().bottom>vl.getBoundingClientRect().bottom-80)vl.scrollTop+=90;}
+  var r=document.querySelector('[data-id="'+nid+'"]'),vl=$("#vList");if(r){r.scrollIntoView({block:"nearest"});var w=$("#wk");if(w&&w.getBoundingClientRect().bottom>vl.getBoundingClientRect().bottom)vl.scrollTop+=w.getBoundingClientRect().bottom-vl.getBoundingClientRect().bottom+8;}
   refocus('[data-open="'+nid+'"]')||focusHead();};}
-function removeItemQuiet(id){var i=S.items.indexOf(item(id));if(i>=0)S.items.splice(i,1);renderList();}
+function removeItemQuiet(id){var i=S.items.indexOf(item(id));if(i>=0)S.items.splice(i,1);if(S.weekly&&S.weekly.id===id){S.weekly=null;S.weeklyAsked=false;}renderList();}
+function addWeekly(){var w=S.weekly,it=item(w.id),nid="q"+Date.now().toString(36)+S.items.length;S.weekly=null;
+ S.items.push({id:nid,t:w.t,c:it.c,at:it.at+7*D,raw:"weekly, one week after "+it.raw,site:it.site,src:"you",from:it.from,checks:it.checks.slice(),mine:[],done:false});
+ renderList();snack(w.t+" added to your list",function(){removeItemQuiet(nid);focusHead();});refocus('[data-open="'+nid+'"]')||focusHead();}
 // events
-$("#vList").addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+$("#vList").addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
  if(t.id==="cover")coverage();else if(t.id==="fold"){S.doneOpen=!S.doneOpen;renderList();}
- else if(t.dataset.tick){var it=item(t.dataset.tick);setDone(it.id,!it.done);}
- else if(t.dataset.open)passport(t.dataset.open);
- else if(t.dataset.ropen)passport(t.dataset.ropen);
- else if(t.dataset.rg){S.rg[t.dataset.rg]=!S.rg[t.dataset.rg];renderList();}
+ else if(t.id==="addBtn")addAsk();
+ else if(t.id==="wkYes")addWeekly();
+ else if(t.id==="wkNo"){var wid=S.weekly.id;S.weekly=null;renderList();refocus('[data-open="'+wid+'"]')||focusHead();}
+ else if(d.mk){var it=item(d.mid);if(d.mk==="where")whereAsk(it.id);else if(d.mk==="all")coverage(it.c);else passport(it.id,it.flag?"#pFlagOff":"#pOk");}
+ else if(d.ghost)coverage(d.ghost);
+ else if(d.tick){var x=item(d.tick);setDone(x.id,!x.done);}
+ else if(d.open)passport(d.open);
+ else if(d.ropen)passport(d.ropen);
+ else if(d.rg){S.rg[d.rg]=!S.rg[d.rg];renderList();}
  else if(t.id==="railTog"){S.railOpen=!S.railOpen;renderList();}});
 $("#nc").addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
  if(t.id==="ncPill"){S.ncOpen=true;renderNC();$("#ncH").focus({preventScroll:true});}
- else if(t.id==="ncMin"){S.ncOpen=false;renderNC();$("#ncPill").focus({preventScroll:true});}
- else if(t.id==="ncX"){S.ncOpen=false;S.ncHide=notes().map(function(n){return n.k}).join(",");renderNC();focusHead();}
+ else if(t.id==="ncMin"||t.id==="ncX"){S.ncOpen=false;renderNC();$("#ncPill").focus({preventScroll:true});}
  else if(t.id==="ncClear"){notes().forEach(function(n){S.ncClear[n.k]=true});renderNC();$("#ncH").focus({preventScroll:true});}
  else if(t.dataset.nopen){var id=t.dataset.nopen;S.ncOpen=false;renderNC();show("vList");$("#ncPill").focus({preventScroll:true});passport(id);}});
 $("#scrim").onclick=closeSheet;
 // time-zone setting: re-render in place, never close an open panel
-function setZone(v){S.zset=v;renderList();if(cur&&cur.kind==="passport"){var a=document.activeElement;passport(cur.id);if(a&&a.id)a.focus({preventScroll:true});}}
+function rerenderPanel(){if(cur&&cur.kind==="passport"){if(vis().indexOf(item(cur.id))<0){closeSheet(true);return;}var a=document.activeElement;passport(cur.id);if(a&&a.id&&$("#"+a.id))$("#"+a.id).focus({preventScroll:true});}}
+function setZone(v){S.zset=v;renderList();rerenderPanel();}
 function tzMenu(open){var m=$("#tzMenu"),b=$("#tzBtn");if(!open){m.hidden=true;b.setAttribute("aria-expanded","false");return;}
- m.innerHTML=ZONES.map(function(z){return '<button role="menuitemradio" aria-checked="'+(S.zset===z[0])+'" data-tz="'+z[0]+'">'+z[1]+'</button>'}).join("");m.hidden=false;b.setAttribute("aria-expanded","true");
+ m.innerHTML=ZONES.map(function(z){return '<button role="menuitemradio" aria-checked="'+(S.zset===z[0])+'" data-tz="'+z[0]+'">'+z[1]+(z[0]==="scn"?" ("+place(SCN[S.day])+")":"")+'</button>'}).join("");m.hidden=false;b.setAttribute("aria-expanded","true");
  var c=m.querySelector('[aria-checked="true"]');if(c)c.focus();}
 $("#tzBtn").onclick=function(){tzMenu($("#tzMenu").hidden);};
 $("#tzMenu").addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;tzMenu(false);setZone(t.dataset.tz);$("#tzBtn").focus({preventScroll:true});});
 $("#tzMenu").addEventListener("keydown",function(e){if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;e.preventDefault();var f=[].slice.call(this.querySelectorAll("button")),i=f.indexOf(document.activeElement);f[(i+(e.key==="ArrowDown"?1:f.length-1))%f.length].focus();});
 document.addEventListener("click",function(e){if(!$("#tzMenu").hidden&&!e.target.closest(".tzw"))tzMenu(false);});
-$("#daySel").onchange=function(){hideSnack();S.now=DAYS[this.value];renderList();if(cur&&cur.kind==="passport")passport(cur.id,"#daySel");
- try{var q=new URLSearchParams(location.search);q.set("day",this.value);history.replaceState(null,"","?"+q.toString());}catch(err){}};
-function home(){closeSheet(true);hideSnack();show("vList");renderList();$("#vList").scrollTop=0;}
+// scenario menu: sets the day and, unless the Times menu or ?tz= chose otherwise, the place
+$("#daySel").onchange=function(){hideSnack();S.day=this.value;S.now=DAYS[S.day];renderList();rerenderPanel();
+ try{var q=new URLSearchParams(location.search);q.set("day",this.value);history.replaceState(history.state,"","?"+q.toString());}catch(err){}};
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"){if(!$("#tzMenu").hidden){tzMenu(false);$("#tzBtn").focus();return;}if($("#pop")&&$("#vExt").classList.contains("on")){unpick();$("#pick").focus();return;}closeSheet();return;}
  if(e.key==="Tab"&&sheetOn()&&!$("#hctl").contains(document.activeElement)){var f=[].slice.call($("#sheet").querySelectorAll("button:not([disabled]),input,select")).filter(function(x){return x.offsetParent!==null});if(!f.length)return;
@@ -541,7 +744,7 @@ document.addEventListener("keydown",function(e){
   else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}}});
 [].forEach.call(document.querySelectorAll(".nav .inert"),function(b){var say=function(){$("#navMsg").textContent=b.dataset.n+": Not part of this prototype";};b.onclick=say;b.onfocus=say;b.onblur=function(){$("#navMsg").textContent="";};});
 $("#navDue").onclick=function(){closeSheet(true);show("vList");focusHead();};
-$("#daySel").value=Object.keys(DAYS).filter(function(k){return DAYS[k]===S.now})[0];renderList();
+$("#daySel").value=S.day;renderList();
 })();
 </script>
 </body>

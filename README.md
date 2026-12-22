@@ -8,19 +8,19 @@ An interactive prototype made for a university Human-Computer Interaction course
 
 ## How to use the prototype
 
-The page opens on a Sunday evening in an invented week. Two controls sit beside the date at the top:
+Every row in the list carries four small marks, one for each question a deadline raises: **What** is due, **When** (on whose clock), **Where** to hand it in, and whether that is **All of it**. A filled mark means the page can answer the question. A hollow mark is a button: click it to answer.
 
-- **Demo day** moves through the week: Sun 10 Jan, Tue 12 Jan, Thu 14 Jan, Fri 15 Jan.
-- **Times** shows every deadline in UK time and in the time of the computer you are on. It reads the computer's time zone by itself. The menu lets you try another place.
+The menu beside the date chooses a scenario. Each one sets the day and the place. The links open the same scenarios directly.
 
-| Task | Demo day | What to try |
-|---|---|---|
-| T1 | Sun 10 Jan | Read the list and the ring on the right. Click a row to open the hand-in card. |
-| T2 | Tue 12 Jan | Click the strip at the top, then "Add one from STACK", select the deadline sentence, and "Send to Due". |
-| T3 | Thu 14 Jan | Set Times to Beijing. Click "Coursework 1 report". The card shows two labelled clocks. Open the hand-in site and come back. |
-| T4 | Fri 15 Jan | Tick a row, then Undo. |
+| Task | Scenario | Link | What to try |
+|---|---|---|---|
+| T1 | Sun 10 Jan, Edinburgh | [?day=sun](https://itishuskie777.github.io/due-prototype/?day=sun) | Read the list, the marks and the ring. Click a row to open the hand-in card. |
+| T2 | Tue 12 Jan, Edinburgh | [?day=tue](https://itishuskie777.github.io/due-prototype/?day=tue) | Click the strip at the top and answer "Any coursework outside Learn?" for a course. Use "+ Add" to bring in a quiz from another site. |
+| T3 | Thu 14 Jan, New York | [?day=thu](https://itishuskie777.github.io/due-prototype/?day=thu) | Click "Coursework 1 report". The card shows the deadline as the course wrote it, then on two labelled clocks. Open the hand-in site, submit, and come back. |
+| T4 | Fri 15 Jan, Edinburgh | [?day=fri](https://itishuskie777.github.io/due-prototype/?day=fri) | Tick a row, then Undo. |
+| Extra | Mon 29 Mar, New York | [?day=mar](https://itishuskie777.github.io/due-prototype/?day=mar) | Open the weekly quiz after the UK clock change. |
 
-The "Notifications" pill at the bottom right opens and folds away.
+The "Times" menu follows the time zone of your computer and lets you try another place. On the mock hand-in site, the switch "Alternative: checks on this page" shows a second design for the same step.
 
 ## Notes
 
