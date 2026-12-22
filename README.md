@@ -5,20 +5,22 @@ An interactive prototype made for a university Human-Computer Interaction course
 ## Links
 
 - **Interactive prototype:** https://itishuskie777.github.io/due-prototype/
-- **Video of the four tasks (1 min 42 s):** https://itishuskie777.github.io/due-prototype/demo.html
 
 ## How to use the prototype
 
-The bar at the bottom of the page has four task buttons. Each one sets the day and place for that task.
+The page opens on a Sunday evening in an invented week. Two controls sit beside the date at the top:
 
-| Task | Scene | What to try |
+- **Demo day** moves through the week: Sun 10 Jan, Tue 12 Jan, Thu 14 Jan, Fri 15 Jan.
+- **Times** shows every deadline in UK time and in the time of the computer you are on. It reads the computer's time zone by itself. The menu lets you try another place.
+
+| Task | Demo day | What to try |
 |---|---|---|
-| T1 | Sunday evening | Read the list. Click a row to open the hand-in card. |
-| T2 | Tuesday morning | Click the strip at the top, then "Add one from STACK", select the deadline sentence, and "Send to Due". |
-| T3 | Thursday night, abroad | Click the first row. The card shows two labelled clocks. Open the hand-in site and come back. |
-| T4 | Friday afternoon | Tick a row, then Undo. |
+| T1 | Sun 10 Jan | Read the list and the ring on the right. Click a row to open the hand-in card. |
+| T2 | Tue 12 Jan | Click the strip at the top, then "Add one from STACK", select the deadline sentence, and "Send to Due". |
+| T3 | Thu 14 Jan | Set Times to Beijing. Click "Coursework 1 report". The card shows two labelled clocks. Open the hand-in site and come back. |
+| T4 | Fri 15 Jan | Tick a row, then Undo. |
 
-"Reset" returns to the start.
+The "Notifications" pill at the bottom right opens and folds away.
 
 ## Notes
 
