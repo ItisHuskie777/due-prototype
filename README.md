@@ -10,7 +10,7 @@ An interactive prototype made for a university Human-Computer Interaction course
 
 Every row in the list carries four small marks, one for each question a deadline raises: **What** is due, **When** (on whose clock), **Where** to hand it in, and whether that is **All of it**. A filled mark means the page can answer the question. A hollow mark is a button: click it to answer.
 
-The menu beside the date chooses a scenario. Each one sets the day and the place. The links open the same scenarios directly.
+The prototype has no live data, so the Scenario menu beside the date is a demo control. Each entry sets the day and the place for one task, with the earlier tasks already done. It is not part of the design: in use the page would show today. The links open the same scenarios directly.
 
 | Task | Scenario | Link | What to try |
 |---|---|---|---|
