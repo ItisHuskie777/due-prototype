@@ -19,6 +19,7 @@ The menu beside the date chooses a scenario. Each one sets the day and the place
 | T3 | Thu 14 Jan, New York | [?day=thu](https://itishuskie777.github.io/due-prototype/?day=thu) | Click "Coursework 1 report". The card shows the deadline as the course wrote it, then on two labelled clocks. Open the hand-in site, submit, and come back. |
 | T4 | Fri 15 Jan, Edinburgh | [?day=fri](https://itishuskie777.github.io/due-prototype/?day=fri) | Tick a row, then Undo. |
 | Extra | Mon 29 Mar, New York | [?day=mar](https://itishuskie777.github.io/due-prototype/?day=mar) | Open the weekly quiz after the UK clock change. |
+| Extra | Fri 11 Dec, a real coursework header | [?day=dec](https://itishuskie777.github.io/due-prototype/?day=dec) | Open "Coursework 2: Design Pictorial". Two sources disagree on where to hand in, and the header gives no time zone. |
 
 The "Times" menu follows the time zone of your computer and lets you try another place. On the mock hand-in site, the switch "Alternative: checks on this page" shows a second design for the same step.
 
