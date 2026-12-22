@@ -435,7 +435,7 @@ function dateStr(ms,z){var p=parts(ms,z);return p.dow+" "+p.day+" "+p.mon;}
 function zone(){return S.zset==="scn"?SCN[S.day]:S.zset==="auto"?AUTOZ:S.zset;}
 function place(z){return PLACE[z]||z.split("/").pop().replace(/_/g," ");}
 function zName(){return ZONES.filter(function(z){return z[0]===S.zset})[0][1];}
-function meLabel(){return S.zset==="scn"?"your time ("+place(zone())+", scenario)":"on this computer ("+place(zone())+")";}
+function meLabel(){return S.zset==="scn"?"your time ("+place(zone())+", scenario)":S.zset==="auto"?"on this computer ("+place(zone())+")":"your time ("+place(zone())+", chosen)";}
 // true when the chosen zone's clock differs from UK time at this instant
 function differs(ms){var a=parts(ms,zone()),b=parts(ms,UKZ);return a.hm!==b.hm||a.key!==b.key;}
 function localBit(ms){var u=parts(ms,UKZ),l=parts(ms,zone());return l.hm+(l.key!==u.key?" "+l.dow:"")+" your time";}
